@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truchet Buttons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased;padding:0 max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:720px){body{padding:0 40px}}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus,button:focus-visible{outline:none}
+.wrap{max-width:1160px;margin:0 auto;padding-block:48px 120px;display:flex;flex-direction:column;gap:72px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+.eyebrow{margin:0;font:500 11px/1.5 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.top h1{margin:12px 0 0;font-family:var(--f-disp);font-weight:var(--h1-w,400);font-style:var(--h1-fs,normal);font-size:clamp(48px,9vw,var(--h1-max,96px));line-height:.95;letter-spacing:var(--h1-ls,-.02em);text-transform:var(--h1-tt,none);color:var(--h1-c,var(--ink))}
+.top .tone{margin:10px 0 0;font:400 15px/1.55 var(--f-body);color:var(--muted);max-width:56ch}
+.tools{display:flex;gap:8px}
+.tbtn{font:500 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:9px 12px}
+.tbtn:hover{color:var(--ink)}.tbtn[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.sec{display:flex;flex-direction:column;gap:20px}
+.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin:0}
+.sec-h h2{margin:0;font-family:var(--f-disp);font-weight:var(--h2-w,400);font-size:var(--h2-s,24px);line-height:1.2;text-transform:var(--h2-tt,none);letter-spacing:var(--h2-ls,0);font-style:var(--h2-fs,normal)}
+.sec-h span{font:500 10px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dstage{position:relative;background:var(--stage);padding:40px 24px 22px;overflow-x:auto;display:flex;flex-direction:column;align-items:center;gap:18px}
+.win{position:relative;flex:none;width:980px;height:620px;background:var(--win-bg);border:var(--win-bd);border-radius:var(--win-r,12px);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--win-sh,none);isolation:isolate;color:var(--win-ink,var(--ink))}
+.tbar{flex:none;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;position:relative;border-bottom:var(--tbar-bd);background:var(--tbar-bg,transparent)}
+.tbar i{width:10px;height:10px;border-radius:50%;background:var(--dot-c)}
+.tbar b{position:absolute;left:0;right:0;text-align:center;font:500 10px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tbar-c,var(--muted));pointer-events:none}
+.app{position:relative;flex:1;min-height:0;overflow:hidden}
+.hint{font:500 10px/1.6 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0;max-width:780px}
+.toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,8px);opacity:0;pointer-events:none;z-index:60;font:var(--toast-font);letter-spacing:var(--toast-ls,0);padding:11px 16px;border-radius:var(--toast-r,8px);background:var(--toast-bg);color:var(--toast-c);transition:opacity .24s,transform .24s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:var(--scrim,rgba(0,0,0,.45));opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.show{opacity:1;pointer-events:auto}
+.modal .alert{transform:scale(.94);transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
+.modal.show .alert{transform:none}
+.alert{width:300px;padding:22px 18px 18px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.alert h4{margin:0 4px;font:var(--al-title);letter-spacing:var(--al-ls,0);text-transform:var(--al-tt,none)}
+.alert p{margin:0 4px 8px;font:400 14.5px/1.4 var(--f-body);opacity:.72}
+.alert .btn{width:100%}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.cell{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cell.wide{grid-column:1/-1}
+.cap{margin:0;display:flex;justify-content:space-between;gap:8px;font:500 10px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cap i{font-style:normal;opacity:.7}
+.pv{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:30px 18px;background:var(--pv-bg);overflow:hidden;flex:1;min-height:150px}
+.pv.row{flex-direction:row;flex-wrap:wrap}
+.st .btn{pointer-events:none}
+.note{margin:0;font:400 13px/1.55 var(--f-body);color:var(--muted);max-width:48ch}
+.spec{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px 48px;align-items:start}
+@media (max-width:920px){.spec{grid-template-columns:minmax(0,1fr)}}
+.anas{display:flex;flex-direction:column;gap:22px;min-width:0}
+.ana-box{position:relative;overflow:hidden;min-height:250px;display:grid;place-items:center;padding:60px 40px;background-color:var(--ana-bg);background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:8px 8px}
+.ana-box .zoom{transform:scale(2);transform-origin:center}
+.ana-box.g2 .zoom{transform:scale(1.4);display:flex;gap:22px;align-items:center}
+.marks{position:absolute;inset:0;pointer-events:none}
+.mk{position:absolute;background:var(--red)}
+.mtag{position:absolute;font:500 10px/1 var(--f-mono);color:var(--red);white-space:nowrap;transform:translate(-50%,-50%);font-variant-numeric:tabular-nums}
+.band{position:absolute;background:var(--red);opacity:.16}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:30px 32px;min-width:0}
+.tbl h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font:500 10px/1.4 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tbl dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font:400 12px/1.45 var(--f-mono)}
+.tbl dt{color:var(--muted)}.tbl dd{margin:0;overflow-wrap:anywhere}
+.sw{display:inline-block;width:10px;height:10px;border:1px solid var(--line);vertical-align:-1px;margin-right:7px}
+/* in-use: material card */
+.mcard{width:300px;overflow:hidden;position:relative;text-align:left}
+.mcard .img{position:relative;height:150px}
+.mcard .img canvas{position:absolute;inset:0;width:100%;height:100%}
+.mcard .body{padding:16px 16px 18px}
+.mcard .ey{font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.mcard h5{margin:8px 0 6px;font:var(--al-title);text-transform:var(--al-tt,none)}
+.mcard p{margin:0 0 16px;font:400 13px/1.45 var(--f-body);opacity:.7}
+.mcard .acts{display:flex;gap:8px;align-items:center}
+.mcard .acts .btn{--h:40px;--px:18px;--fs:14px}
+.fabwrap{position:relative;width:300px}
+.fabwrap{margin-bottom:34px}
+.fab{position:absolute!important;right:-12px;bottom:-34px;z-index:3}
+.tbx{display:flex;align-items:center;gap:8px;padding:10px;width:100%;justify-content:center;flex-wrap:wrap}
+.tbx .div{width:1px;height:28px;background:var(--line);margin:0 4px}
+/* button base */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:var(--h);min-width:var(--minw,0);padding:0 var(--px);border-radius:var(--r);font-family:var(--ui);font-size:var(--fs);line-height:var(--lh);font-weight:var(--fw);letter-spacing:var(--ls);text-transform:var(--tt,none);font-style:var(--bfs,normal);isolation:isolate;user-select:none;-webkit-user-select:none;white-space:nowrap;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s,opacity .25s,border-radius .35s;flex:none}
+.btn.m-i{width:var(--h);min-width:0;padding:0}
+.btn>canvas.sh{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.btn .in{display:inline-flex;align-items:center;gap:var(--gap);position:relative}
+.btn .lb{position:relative}
+.ul{position:absolute;left:0;right:0;bottom:var(--ul-b,-7px);height:var(--ul-h,3px);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1);display:block;pointer-events:none}
+.ul canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ic{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;stroke-width:var(--isw,1.75);stroke-linecap:var(--icap,round);stroke-linejoin:var(--ijoin,round)}
+.btn:disabled,.btn.is-disabled{cursor:not-allowed}
+.grp{position:relative;display:inline-flex;padding:var(--gpad,4px);border-radius:var(--gr,calc(var(--r) + 4px));isolation:isolate;flex:none}
+.grp .ind{position:absolute;top:var(--gpad,4px);left:0;height:calc(100% - 2 * var(--gpad,4px));border-radius:var(--ir,var(--r));overflow:hidden;z-index:0;transition:transform .5s cubic-bezier(.3,1.4,.4,1),width .5s cubic-bezier(.3,1.4,.4,1)}
+.grp .ind>canvas.sh{position:absolute;inset:0;width:100%;height:100%;display:block}
+.seg{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--gap);height:calc(var(--h) - 8px);padding:0 calc(var(--px) - 6px);border-radius:var(--r);font-family:var(--ui);font-size:var(--fs);font-weight:var(--fw);letter-spacing:var(--ls);text-transform:var(--tt,none);font-style:var(--bfs,normal);transition:color .3s;white-space:nowrap}
+.seg.m-i{width:calc(var(--h) - 4px);padding:0}
+.win .grp,.win .btn{--h:var(--wh,44px);--px:var(--wpx,20px)}
+
+:root{--page:#f3efe6;--stage:#ebe6db;--ink:#141414;--muted:#77726a;--line:#d8d2c5;--red:#ff5a36;--pv-bg:#fffcf6;--ana-bg:#fffcf6;--dot:rgba(20,20,20,.1);
+--f-disp:'Syne',sans-serif;--f-body:'Space Grotesk',sans-serif;--f-mono:'JetBrains Mono',monospace;--h1-w:800;--h1-ls:-.04em;--h2-w:700;--h2-s:24px;
+--win-bg:#fffcf6;--win-bd:2px solid #141414;--win-r:22px 22px 22px 6px;--win-sh:0 10px 0 #141414;--tbar-bd:2px solid #141414;--dot-c:#141414;--tbar-c:#141414;
+--toast-bg:#141414;--toast-c:#fffcf6;--toast-r:18px 18px 18px 4px;--toast-font:600 13px/1 'Space Grotesk',sans-serif;--al-title:800 22px/1.15 'Syne',sans-serif;--scrim:rgba(243,239,230,.7);
+--ui:'Space Grotesk',sans-serif;--h:50px;--px:24px;--r:24px 24px 24px 6px;--gap:10px;--ic:18px;--fs:15px;--lh:20px;--fw:600;--ls:-.005em;--isw:2;--minw:120px;--wh:42px;--wpx:18px;--ir:20px 20px 20px 5px}
+.alert{background:#fffcf6;border-radius:28px 28px 28px 8px;box-shadow:0 0 0 2px #141414,0 8px 0 2px #141414}
+.b-pri{color:#fffcf6}
+.b-pri:hover:not(:disabled):not(.is-disabled), .b-pri.is-hover{border-radius:6px 24px 24px 24px;transform:rotate(-1.5deg)}
+.b-pri:active:not(:disabled):not(.is-disabled), .b-pri.is-pressed{border-radius:6px;transform:scale(.97)}
+.b-pri:disabled, .b-pri.is-disabled{opacity:.35}
+.b-sec{color:#141414}
+.b-sec::after,.b-des::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #141414;pointer-events:none}
+.b-des::after{box-shadow:inset 0 0 0 2px #e8401c}
+.b-sec:hover:not(:disabled):not(.is-disabled), .b-sec.is-hover{border-radius:6px 24px 24px 24px}
+.b-sec:active:not(:disabled):not(.is-disabled), .b-sec.is-pressed{border-radius:6px;transform:scale(.97)}
+.b-sec:disabled, .b-sec.is-disabled{opacity:.35}
+.b-des{color:#d23a17;background:#fffcf6}
+.b-des:hover:not(:disabled):not(.is-disabled), .b-des.is-hover{border-radius:6px 24px 24px 24px;background:#fdece6}
+.b-des:active:not(:disabled):not(.is-disabled), .b-des.is-pressed{border-radius:6px;transform:scale(.97);background:#e8401c;color:#fffcf6}
+.b-des:disabled, .b-des.is-disabled{opacity:.35}
+.b-ter{color:#141414}
+.b-ter:hover:not(:disabled):not(.is-disabled) .ul, .b-ter.is-hover .ul{transform:scaleX(1)}
+.ul{--ul-h:8px;--ul-b:-11px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.b-ter.m-i:hover:not(:disabled):not(.is-disabled), .b-ter.m-i.is-hover{border-radius:6px 24px 24px 24px;background:rgba(20,20,20,.05)}
+.b-ter.m-i:active:not(:disabled):not(.is-disabled), .b-ter.m-i.is-pressed{border-radius:6px}
+.b-ter:active:not(:disabled):not(.is-disabled), .b-ter.is-pressed{color:#2d4bff}
+.b-ter:disabled, .b-ter.is-disabled{opacity:.3}
+.grp{box-shadow:inset 0 0 0 2px #141414;background:#fffcf6;--gpad:5px;border-radius:28px 28px 28px 8px;transition:border-radius .35s}
+.grp:hover{border-radius:8px 28px 28px 28px}
+.seg{color:#141414}.seg[aria-checked=true]{color:#fffcf6}.seg:hover:not([aria-checked=true]){color:#2d4bff}
+.grp .ind{transition:none;border-radius:0;left:var(--gpad);transform:none!important}
+.mcard{background:#fffcf6;border-radius:28px 28px 28px 8px;box-shadow:0 0 0 2px #141414}
+.mcard .img{border-bottom:2px solid #141414}
+.mcard h5{font-size:20px}
+/* scene */
+.ts{display:flex;flex-direction:column;height:100%}
+.tt{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:2px solid #141414;gap:10px}
+.fn{display:flex;align-items:center;gap:8px;font:700 15px/1 'Syne'}.fn .ic{--ic:18px}.fn i{font:500 11px/1 'JetBrains Mono';color:#77726a;font-style:normal;margin-left:4px}
+.tm{display:flex;align-items:center;gap:6px}
+.tm .grp{--h:42px;--px:16px;--fs:13px}
+.tb2{flex:1;min-height:0;display:grid;grid-template-columns:62px 1fr 230px}
+.rail{border-right:2px solid #141414;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
+.board{position:relative;display:grid;place-items:center;background:#ebe6db;background-image:radial-gradient(rgba(20,20,20,.12) 1px,transparent 1.3px);background-size:12px 12px}
+.art{position:relative;width:300px;height:375px;border-radius:26px 26px 26px 6px;overflow:hidden;box-shadow:0 0 0 2px #141414,0 8px 0 2px #141414}
+.art canvas{position:absolute;inset:0;width:100%;height:100%}
+.bl{position:absolute;left:18px;top:14px;font:500 11px/1 'JetBrains Mono';color:#77726a}
+.pnl{border-left:2px solid #141414;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ey{font:500 10px/1 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:#77726a}
+.pn{font:800 22px/1 'Syne';margin-top:-4px}
+.pr{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font:500 12px/1.3 'JetBrains Mono'}.pr dt{color:#77726a}.pr dd{margin:0;text-align:right}
+.pal{display:flex;gap:6px}.pal i{width:26px;height:26px;border-radius:10px 10px 10px 3px;box-shadow:0 0 0 2px #141414}
+.pnl .grp{--h:44px;align-self:flex-start}
+.pf{margin-top:auto;display:flex;flex-direction:column;gap:8px}.pf .btn{width:100%}
+</style></head><body>
+<main class="wrap">
+<header class="top"><div><p class="eyebrow">Advanced Interface · Week 8 · Buttons · Set 04 · Quirky</p><h1>Truchet</h1><p class="tone">A design tool tiled with Truchet arcs. Each tile is a pair of quarter circles; near the pointer the tiles rotate and re-route, so the pattern seems to follow you. Colour is spent only on what matters — the cobalt Export button and the selected format. Everything else stays in grey: the secondary is a faint grey weave that only darkens a little on hover, the tertiary gets a grey row of tiles as its underline, and the destructive is a plain red outline that floods red only when pressed. Press snaps every tile into one aligned weave.</p></div>
+<div class="tools"><button class="tbtn" id="slow" type="button" aria-pressed="false">Slow motion 0.25×</button></div></header>
+<section class="sec"><div class="sec-h"><h2>Prototype</h2><span>Tile Studio · edit a frame, pick a format, export or delete</span></div>
+<div class="dstage"><div class="win" id="win"><div class="tbar" aria-hidden="true"><i></i><i></i><i></i><b>Tile Studio</b></div>
+<div class="app" id="app"><div class="ts"><div class="tt"><div class="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Arcs — poster.tile<i>edited just now</i></div>
+<div class="tm"><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Undo" data-toast="Undo · rotate tile"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span></button><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Preview" data-toast="Preview mode"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></button><div class="grp g-t " role="radiogroup"><span class="ind" data-sh="ind" data-k="2"><canvas class="sh"></canvas></span><button type="button" class="seg m-t" role="radio" aria-checked="false"><span class="lb">SVG</span></button><button type="button" class="seg m-t" role="radio" aria-checked="true"><span class="lb">PNG</span></button><button type="button" class="seg m-t" role="radio" aria-checked="false"><span class="lb">PDF</span></button></div><button type="button" class="btn b-sec m-it " data-sh="sec" data-toast="Frame duplicated · Arcs 05"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg><span class="lb">Duplicate</span></span></button><button type="button" class="btn b-pri m-it " data-sh="pri" id="exp"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">Export</span></span></button></div></div>
+<div class="tb2"><div class="rail"><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Select" data-toast="Select tool"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Draw" data-toast="Draw tool"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></span></button><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Fill" data-toast="Fill tool"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span></button><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Grid" data-toast="Grid · 46 px"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></span></button><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Flag" data-toast="Comment added"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span></button></div>
+<div class="board"><span class="bl">Arcs 04 · 1080 × 1350</span><div class="art" data-sh="bg" data-k="1" data-res=".6"><canvas class="sh"></canvas></div></div>
+<div class="pnl"><div class="ey">Frame</div><div class="pn">Arcs 04</div>
+<dl class="pr"><dt>Tile</dt><dd>46 px</dd><dt>Stroke</dt><dd>0.035</dd><dt>Seed</dt><dd>2026</dd></dl>
+<div class="pal"><i style="background:#141414"></i><i style="background:#ff5a36"></i><i style="background:#2d4bff"></i><i style="background:#ffd166"></i></div>
+<div class="ey">Tile set</div><div class="grp g-i " role="radiogroup"><span class="ind" data-sh="ind" data-k="2"><canvas class="sh"></canvas></span><button type="button" class="seg m-i" role="radio" aria-checked="true" aria-label="Arcs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button type="button" class="seg m-i" role="radio" aria-checked="false" aria-label="Lines"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button type="button" class="seg m-i" role="radio" aria-checked="false" aria-label="Mixed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9.5 4v16M14.5 4v16"/></svg></button></div>
+<div class="pf"><button type="button" class="btn b-ter m-it " data-toast="Renamed · Arcs — final"><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="lb">Rename<span class="ul" data-sh="ter"><canvas class="sh"></canvas></span></span></span></button><button type="button" class="btn b-des m-it " data-alert><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">Delete frame</span></span></button></div></div></div></div>
+<div class="modal" id="modal"><div class="alert "><h4>Delete frame “Arcs 04”?</h4><p>The frame and its 1,240 tiles move to Trash for 30 days.</p><button type="button" class="btn b-pri m-t " data-sh="pri" data-close data-toast="Kept Arcs 04"><canvas class="sh"></canvas><span class="in"><span class="lb">Keep frame</span></span></button><button type="button" class="btn b-des m-t " data-close data-toast="Arcs 04 moved to Trash"><span class="in"><span class="lb">Delete</span></span></button><button type="button" class="btn b-sec m-t " data-sh="sec" data-close><canvas class="sh"></canvas><span class="in"><span class="lb">Cancel</span></span></button></div></div><div class="toast" id="toast" role="status"></div></div></div>
+<p class="hint">Move over the artboard or any button — nearby tiles turn and re-route in tomato · press to snap the weave straight · choose SVG / PNG / PDF, then Export · Delete frame opens the alert</p></div></section>
+<section class="sec"><div class="sec-h"><h2>In use</h2><span>The same buttons in three standard patterns</span></div><div class="grid3"><div class="cell"><p class="cap"><span>Alert · Apple HIG</span><i>A</i></p><div class="pv"><div class="alert al-demo"><h4>Delete frame “Arcs 04”?</h4><p>The frame and its 1,240 tiles move to Trash for 30 days.</p><button type="button" class="btn b-pri m-t " data-sh="pri" data-close data-toast="Kept Arcs 04"><canvas class="sh"></canvas><span class="in"><span class="lb">Keep frame</span></span></button><button type="button" class="btn b-des m-t " data-close data-toast="Arcs 04 moved to Trash"><span class="in"><span class="lb">Delete</span></span></button><button type="button" class="btn b-sec m-t " data-sh="sec" data-close><canvas class="sh"></canvas><span class="in"><span class="lb">Cancel</span></span></button></div></div><p class="note">Primary, destructive and secondary stacked full-width, as in the HIG reference. Destructive is a plain red outline on cream, no tiles, so the label stays readable; it floods red only on press.</p></div><div class="cell"><p class="cap"><span>Card actions + FAB · Material 3</span><i>B</i></p><div class="pv"><div class="fabwrap"><div class="mcard"><div class="img" data-sh="bg" data-k="1" data-res=".5"><canvas class="sh"></canvas></div><div class="body"><div class="ey">Shared with you</div><h5>Arcs — poster set</h5><p>Four frames, 46 px tiles. Ready for your review.</p><div class="acts"><button type="button" class="btn b-pri m-t " data-sh="pri"><canvas class="sh"></canvas><span class="in"><span class="lb">Open</span></span></button><button type="button" class="btn b-ter m-t "><span class="in"><span class="lb">Comment<span class="ul" data-sh="ter"><canvas class="sh"></canvas></span></span></span></button></div></div></div><button type="button" class="btn b-pri m-it fab" data-sh="pri"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lb">New frame</span></span></button></div></div><p class="note">Filled primary + text tertiary on a card, the extended FAB floating over it. The FAB keeps the mismatched corner (24/24/24/6) and swaps it on hover.</p></div><div class="cell"><p class="cap"><span>Toolbar</span><i>C</i></p><div class="pv"><div class="tbx"><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Share"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg></span></button><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Download"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></button><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="More"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg></span></button></div><div class="tbx"><div class="grp g-i " role="radiogroup"><span class="ind" data-sh="ind" data-k="2"><canvas class="sh"></canvas></span><button type="button" class="seg m-i" role="radio" aria-checked="false" aria-label="Arcs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button type="button" class="seg m-i" role="radio" aria-checked="true" aria-label="Lines"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button type="button" class="seg m-i" role="radio" aria-checked="false" aria-label="Mixed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9.5 4v16M14.5 4v16"/></svg></button></div></div><div class="tbx"><button type="button" class="btn b-sec m-t " data-sh="sec"><canvas class="sh"></canvas><span class="in"><span class="lb">Duplicate</span></span></button><button type="button" class="btn b-pri m-it " data-sh="pri"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">Export</span></span></button></div></div><p class="note">Icon-only tertiaries, an icon group and the action pair in one bar. Icon tertiaries swap their corner on hover like every other shape.</p></div></div></section>
+<section class="sec"><div class="sec-h"><h2>States</h2><span>Enabled · hover · pressed · disabled — primary, secondary, tertiary, destructive</span></div><div class="grid4"><div class="cell"><p class="cap"><span>Enabled</span><i>01</i></p><div class="pv st"><button type="button" class="btn b-pri m-it " data-sh="pri"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">Export assets</span></span></button><button type="button" class="btn b-sec m-it " data-sh="sec"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg><span class="lb">Duplicate</span></span></button><button type="button" class="btn b-ter m-it "><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="lb">Rename<span class="ul" data-sh="ter"><canvas class="sh"></canvas></span></span></span></button><button type="button" class="btn b-des m-it "><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">Delete frame</span></span></button></div></div><div class="cell"><p class="cap"><span>Hover</span><i>02</i></p><div class="pv st"><button type="button" class="btn b-pri m-it is-hover" data-sh="pri"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">Export assets</span></span></button><button type="button" class="btn b-sec m-it is-hover" data-sh="sec"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg><span class="lb">Duplicate</span></span></button><button type="button" class="btn b-ter m-it is-hover"><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="lb">Rename<span class="ul" data-sh="ter"><canvas class="sh"></canvas></span></span></span></button><button type="button" class="btn b-des m-it is-hover"><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">Delete frame</span></span></button></div></div><div class="cell"><p class="cap"><span>Pressed</span><i>03</i></p><div class="pv st"><button type="button" class="btn b-pri m-it is-pressed" data-sh="pri"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">Export assets</span></span></button><button type="button" class="btn b-sec m-it is-pressed" data-sh="sec"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg><span class="lb">Duplicate</span></span></button><button type="button" class="btn b-ter m-it is-pressed"><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="lb">Rename<span class="ul" data-sh="ter"><canvas class="sh"></canvas></span></span></span></button><button type="button" class="btn b-des m-it is-pressed"><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">Delete frame</span></span></button></div></div><div class="cell"><p class="cap"><span>Disabled</span><i>04</i></p><div class="pv st"><button type="button" class="btn b-pri m-it is-disabled" data-sh="pri"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">Export assets</span></span></button><button type="button" class="btn b-sec m-it is-disabled" data-sh="sec"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg><span class="lb">Duplicate</span></span></button><button type="button" class="btn b-ter m-it is-disabled"><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="lb">Rename<span class="ul" data-sh="ter"><canvas class="sh"></canvas></span></span></span></button><button type="button" class="btn b-des m-it is-disabled"><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">Delete frame</span></span></button></div></div></div></section>
+<section class="sec"><div class="sec-h"><h2>System</h2><span>One structure, three emphasis levels · one Truchet tiling — colour only where it matters</span></div><div class="grid3"><div class="cell"><p class="cap"><span>Icon + text</span><i>01</i></p><div class="pv row"><button type="button" class="btn b-pri m-it " data-sh="pri"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">Export assets</span></span></button><button type="button" class="btn b-sec m-it " data-sh="sec"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg><span class="lb">Duplicate</span></span></button><button type="button" class="btn b-ter m-it "><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span class="lb">Rename<span class="ul" data-sh="ter"><canvas class="sh"></canvas></span></span></span></button></div><p class="note">Cobalt (with tomato near the pointer) is the only colour. Secondary is a grey weave at 9% that stays grey on hover.</p></div><div class="cell"><p class="cap"><span>Text only</span><i>02</i></p><div class="pv row"><button type="button" class="btn b-pri m-t " data-sh="pri"><canvas class="sh"></canvas><span class="in"><span class="lb">Export assets</span></span></button><button type="button" class="btn b-sec m-t " data-sh="sec"><canvas class="sh"></canvas><span class="in"><span class="lb">Duplicate</span></span></button><button type="button" class="btn b-ter m-t "><span class="in"><span class="lb">Rename<span class="ul" data-sh="ter"><canvas class="sh"></canvas></span></span></span></button></div><p class="note">Tertiary text gets one grey row of 8 px tiles as its underline, springing in from the left.</p></div><div class="cell"><p class="cap"><span>Icon only</span><i>03</i></p><div class="pv row"><button type="button" class="btn b-pri m-i " data-sh="pri" aria-label="Export assets"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span></button><button type="button" class="btn b-sec m-i " data-sh="sec" aria-label="Duplicate"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg></span></button><button type="button" class="btn b-ter m-i " data-sh="teri" aria-label="Rename"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></span></button></div><p class="note">50 × 50, asymmetric corners. Every interactive shape — buttons, icons, the group track and its indicator — swaps its sharp corner from bottom-left to top-left on hover.</p></div><div class="cell"><p class="cap"><span>Destructive</span><i>04</i></p><div class="pv row"><button type="button" class="btn b-des m-it "><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">Delete frame</span></span></button><button type="button" class="btn b-des m-t "><span class="in"><span class="lb">Delete frame</span></span></button><button type="button" class="btn b-des m-i " aria-label="Delete frame"><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></button></div><p class="note">No pattern: cream, 2 px red outline, red label. Hover tints #FDECE6, press floods #E8401C.</p></div><div class="cell wide"><p class="cap"><span>Button group · single selection</span><i>05</i></p><div class="pv row"><div class="grp g-t " role="radiogroup"><span class="ind" data-sh="ind" data-k="2"><canvas class="sh"></canvas></span><button type="button" class="seg m-t" role="radio" aria-checked="false"><span class="lb">SVG</span></button><button type="button" class="seg m-t" role="radio" aria-checked="true"><span class="lb">PNG</span></button><button type="button" class="seg m-t" role="radio" aria-checked="false"><span class="lb">PDF</span></button></div><div class="grp g-i " role="radiogroup"><span class="ind" data-sh="ind" data-k="2"><canvas class="sh"></canvas></span><button type="button" class="seg m-i" role="radio" aria-checked="true" aria-label="Arcs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button type="button" class="seg m-i" role="radio" aria-checked="false" aria-label="Lines"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button type="button" class="seg m-i" role="radio" aria-checked="false" aria-label="Mixed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9.5 4v16M14.5 4v16"/></svg></button></div><div class="grp g-it " role="radiogroup"><span class="ind" data-sh="ind" data-k="2"><canvas class="sh"></canvas></span><button type="button" class="seg m-it" role="radio" aria-checked="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><span class="lb">Light</span></button><button type="button" class="seg m-it" role="radio" aria-checked="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="lb">Dark</span></button><button type="button" class="seg m-it" role="radio" aria-checked="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z"/></svg><span class="lb">Auto</span></button></div></div><p class="note">No slide: the old selection un-tiles, a tomato arc path re-routes across the track, and the new selection tiles itself in, tile by tile (220 ms).</p></div></div></section>
+<section class="sec"><div class="sec-h"><h2>Spec</h2><span>Redlines measured from the live component · px at 1×</span></div>
+<div class="spec"><div class="anas">
+<div class="cell"><p class="cap"><span>Primary · icon + text</span><i>2×</i></p><div class="ana-box" data-a="btn"><div class="zoom"><button type="button" class="btn b-pri m-it " data-sh="pri"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">Export assets</span></span></button></div><div class="marks"></div></div></div>
+<div class="cell"><p class="cap"><span>Icon only · button group</span><i>1.4×</i></p><div class="ana-box g2" data-a="grp"><div class="zoom"><button type="button" class="btn b-sec m-i " data-sh="sec" aria-label="Duplicate"><canvas class="sh"></canvas><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></svg></span></button><div class="grp g-i " role="radiogroup"><span class="ind" data-sh="ind" data-k="2"><canvas class="sh"></canvas></span><button type="button" class="seg m-i" role="radio" aria-checked="true" aria-label="Arcs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button type="button" class="seg m-i" role="radio" aria-checked="false" aria-label="Lines"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><button type="button" class="seg m-i" role="radio" aria-checked="false" aria-label="Mixed"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM9.5 4v16M14.5 4v16"/></svg></button></div></div><div class="marks"></div></div></div>
+</div><div class="tables"><div class="tbl"><h3>Button</h3><dl><dt>Height</dt><dd>50 · 42 in toolbars</dd><dt>Padding</dt><dd>24 sides · 18 dense</dd><dt>Radius</dt><dd>24 · 24 · 24 · 6 → 6 · 24 · 24 · 24 hover</dd><dt>Icon</dt><dd>18 · stroke 2</dd><dt>Icon → label</dt><dd>10</dd><dt>Min width</dt><dd>120</dd><dt>Icon only</dt><dd>50 × 50</dd></dl></div><div class="tbl"><h3>Type</h3><dl><dt>Label</dt><dd>Space Grotesk 600 · 15 / 20 · −0.5%</dd><dt>Display</dt><dd>Syne 800 · −4%</dd><dt>Meta</dt><dd>JetBrains Mono 500 · 11</dd></dl></div><div class="tbl"><h3>Colour</h3><dl><dt>Cobalt</dt><dd><span class="sw" style="background:#2E4AFF"></span>#2E4AFF primary</dd><dt>Cobalt deep</dt><dd><span class="sw" style="background:#1930DB"></span>#1930DB arcs on primary</dd><dt>Tomato</dt><dd><span class="sw" style="background:#FF5A36"></span>#FF5A36 re-routed arcs on primary only</dd><dt>Danger</dt><dd><span class="sw" style="background:#D23A17"></span>#D23A17 label · #E8401C rim / press</dd><dt>Grey weave</dt><dd><span class="sw" style="background:#141414"></span>#141414 at 9–18% on secondary</dd><dt>Ink</dt><dd><span class="sw" style="background:#141414"></span>#141414 rims · labels</dd><dt>Cream</dt><dd><span class="sw" style="background:#FFFCF6"></span>#FFFCF6 secondary body</dd><dt>Page</dt><dd><span class="sw" style="background:#F3EFE6"></span>#F3EFE6</dd></dl></div><div class="tbl"><h3>Material</h3><dl><dt>Tile</dt><dd>13 px · arc stroke .09 (primary) / .07</dd><dt>Underline</dt><dd>1 row · 8 px tiles</dd><dt>Backdrop</dt><dd>46 px · stroke .035</dd><dt>Ambient</dt><dd>~6% of tiles flip on their own</dd></dl></div><div class="tbl"><h3>States</h3><dl><dt>Hover</dt><dd>Primary: tiles within 3 cells rotate + turn tomato, corners swap, tilt −1.5°. Secondary: tiles rotate, stay grey</dd><dt>Pressed</dt><dd>Every tile aligns · radius 6 · .97</dd><dt>Disabled</dt><dd>35% · desaturated · tiles stop</dd><dt>Focus</dt><dd>No ring on click</dd></dl></div><div class="tbl"><h3>Motion</h3><dl><dt>Corner swap</dt><dd>350 · ease · all shapes, bottom-left ⇄ top-left</dd><dt>Underline</dt><dd>450 · cubic-bezier(.3,1.6,.5,1)</dd><dt>Group</dt><dd>220 · tile-by-tile re-route</dd></dl></div><div class="tbl"><h3>Group</h3><dl><dt>Height</dt><dd>50 · padding 5</dd><dt>Segment</dt><dd>40 high</dd><dt>Track</dt><dd>Cream · 2 ink rim · corner swaps on hover</dd><dt>Indicator</dt><dd>Cobalt tiles, corners 20/20/20/5 ⇄ 5/20/20/20</dd><dt>Selection</dt><dd>Tiles re-route: old tiles turn away tile by tile, a tomato arc path runs across, new tiles turn into place · 220</dd></dl></div></div></div></section>
+</main>
+<script>const GLSL={"pri": "vec4 shade(vec2 uv,vec2 px){vec2 m=tmask(px,13.*u_dpr,.09);vec3 lc=mix(vec3(.10,.19,.86),vec3(1.,.35,.21),m.y);return vec4(mix(vec3(.18,.29,1.),lc,m.x),1.);}", "ind": "float sdRB4(vec2 p,vec2 b,vec4 r){r.xy=(p.x>0.)?r.xy:r.zw;r.x=(p.y>0.)?r.x:r.y;vec2 q=abs(p)-b+r.x;return min(max(q.x,q.y),0.)+length(max(q,0.))-r.x;}\nvec4 shade(vec2 uv,vec2 px){float s=13.*u_dpr;vec2 id=floor(px/s);vec2 f=fract(px/s);float tcx=(id.x+.5)*s/u_res.x;\n float R=20.*u_dpr,r0=5.*u_dpr;vec4 rr=vec4(R,R,mix(R,r0,u_h),mix(r0,R,u_h));float hy=.5*u_res.y;\n float nC=.5*(u_a.x+u_a.y),oC=.5*(u_a.z+u_a.w);\n float dn=sdRB4(px-vec2(nC*u_res.x,hy),vec2(.5*(u_a.y-u_a.x)*u_res.x,hy),rr);\n float dO=sdRB4(px-vec2(oC*u_res.x,hy),vec2(.5*(u_a.w-u_a.z)*u_res.x,hy),rr);\n float span=nC-oC;bool still=abs(span)<.001;float sv=still?1.:(tcx-oC)/span;\n float jit=hash(id)*.1;\n float tA=.06+.5*clamp(sv,0.,1.2)/1.2+jit;\n float tD=.0+.35*clamp((sv+.6)/1.2,0.,1.)+jit;\n float mN=smoothstep(u_dpr,-u_dpr,dn),mO=smoothstep(u_dpr,-u_dpr,dO);\n float inN=mN*(still?1.:step(tA,u_q)),inO=still?0.:mO*step(u_q,tD);\n float fill=max(inN,inO);\n float ang=step(.5,hash(id))*1.5708;\n ang+=inN>0.?(1.-smoothstep(tA,tA+.3,u_q))*1.5708:0.;ang+=inO>0.?smoothstep(tD-.18,tD,u_q)*1.5708:0.;\n ang=mix(ang,mod(id.x+id.y,2.)*1.5708,u_p);\n vec2 g=f-.5;g=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*g+.5;\n float l=min(abs(length(g)-.5),abs(length(g-1.)-.5));float ln=smoothstep(.13,.09,l);\n float tT=.03+.5*clamp(sv,0.,1.);float trail=still?0.:(1.-fill)*smoothstep(.12,0.,abs(u_q-tT))*step(-.15,sv)*step(sv,1.15)*smoothstep(.0,.3,1.-abs(px.y/u_res.y-.5)*2.);\n vec3 col=mix(vec3(.18,.29,1.),vec3(.10,.19,.86),ln);col=mix(vec3(1.,.35,.21),col,fill);\n return vec4(col,max(fill,ln*trail));}", "sec": "vec4 shade(vec2 uv,vec2 px){vec2 m=tmask(px,13.*u_dpr,.06);vec3 lc=mix(vec3(1.,.988,.965),vec3(.08,.08,.08),.09+.09*m.y);\n vec3 col=mix(vec3(1.,.988,.965),lc,m.x);col=mix(col,vec3(.90,.89,.86),u_p*.6);return vec4(col,1.);}", "des": "vec4 shade(vec2 uv,vec2 px){vec2 m=tmask(px,13.*u_dpr,.07);vec3 lc=mix(mix(vec3(1.,.988,.965),vec3(1.,.35,.21),.3),vec3(1.,.35,.21),m.y);\n vec3 col=mix(vec3(1.,.988,.965),lc,m.x);col=mix(col,vec3(1.,.35,.21),u_p*.85);return vec4(col,1.);}", "teri": "vec4 shade(vec2 uv,vec2 px){vec2 m=tmask(px,10.*u_dpr,.07);\n return vec4(vec3(.08,.08,.08),clamp(m.x*u_h*.14+u_h*.05+u_p*.12,0.,1.));}", "ter": "vec4 shade(vec2 uv,vec2 px){float s=u_res.y;vec2 q=px/s;vec2 id=floor(q);vec2 f=fract(q);float h=hash(id+floor(u_t*2.));\n float ang=step(.5,h)*1.5708;vec2 g=f-.5;g=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*g+.5;\n float l=min(abs(length(g)-.5),abs(length(g-1.)-.5));float on=smoothstep(.16,.1,l);return vec4(vec3(.08,.08,.08)*3.,on*.75);}", "bg": "vec4 shade(vec2 uv,vec2 px){vec2 m=tmask(px,46.*u_dpr,.035);vec3 lc=mix(vec3(.08,.08,.08),vec3(1.,.35,.21),m.y);return vec4(mix(vec3(.953,.937,.902),lc,m.x),1.);}"};const COMMON="\nvec2 tmask(vec2 px,float s,float lw){vec2 q=px/s;vec2 id=floor(q);vec2 f=fract(q);\n vec2 mpx=u_m*u_res;float d=length((id+.5)*s-mpx)/s;float h=hash(id);float flip=step(.5,h);\n float near=u_h*smoothstep(3.4,1.,d);float wob=step(fract(h*7.3+u_t*.12),.06);\n float ang=(flip+near+wob)*1.5708;ang=mix(ang,mod(id.x+id.y,2.)*1.5708,u_p);\n vec2 g=f-.5;g=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*g;g+=.5;\n float a=abs(length(g)-.5),b=abs(length(g-1.)-.5);float l=min(a,b);\n return vec2(smoothstep(lw+.04,lw,l),clamp(near*1.3,0.,1.));}\n";const DESAT="0.85";const SPEC={"px": 24, "ic": 18, "gap": 10, "minw": 120, "h": 50, "r": "24/24/24/6", "type": "Space Grotesk 600 \u00b7 15/20", "gh": 50, "sh": 40, "gpad": 5};
+window.TS=1;
+(()=>{
+const PRE=`precision highp float;
+uniform vec2 u_res;uniform float u_t;uniform vec2 u_m;uniform float u_h;uniform float u_p;uniform float u_d;uniform vec2 u_pp;uniform float u_pt;uniform float u_k;uniform float u_seed;uniform float u_dpr;uniform float u_r;uniform float u_ph;uniform vec4 u_a;uniform float u_q;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+17.1;a*=.5;}return v;}
+vec2 P(vec2 px){return (px-.5*u_res)/u_res.y;}
+vec2 PM(vec2 m){return (m*u_res-.5*u_res)/u_res.y;}
+float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float rimMask(vec2 px,float w){float r=min(u_r,.5*min(u_res.x,u_res.y));float d=sdRB(px-.5*u_res,.5*u_res,r);return smoothstep(-w-u_dpr,-w,d);}
+`;
+const MAIN=`
+void main(){vec2 px=gl_FragCoord.xy;vec4 c=shade(px/u_res,px);
+float l=dot(c.rgb,vec3(.299,.587,.114));c.rgb=mix(c.rgb,vec3(l),u_d*DESAT);gl_FragColor=c;}`;
+const glc=document.createElement('canvas');glc.width=8;glc.height=8;
+const gl=glc.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:false,antialias:false,alpha:true});
+if(!gl)return;
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error('GLSL',gl.getShaderInfoLog(o));return o;}
+const UN=['u_res','u_t','u_m','u_h','u_p','u_d','u_pp','u_pt','u_k','u_seed','u_dpr','u_r','u_ph','u_a','u_q'];
+function prog(body){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,PRE+COMMON+body+MAIN.replace('DESAT',DESAT)));gl.linkProgram(p);const u={};UN.forEach(n=>u[n]=gl.getUniformLocation(p,n));return{p,u,a:gl.getAttribLocation(p,'a')};}
+const progs={};for(const k in GLSL)progs[k]=prog(GLSL[k]);
+const surfs=[];const DPR=Math.min(window.devicePixelRatio||1,2);
+const io=new IntersectionObserver(es=>es.forEach(e=>{const s=e.target.__s;if(s)s.vis=e.isIntersecting;}),{rootMargin:'120px'});
+let T=0;
+function reg(el){if(el.__s)return;const cv=el.querySelector(':scope>canvas.sh');if(!cv)return;const pr=progs[el.dataset.sh]||progs.pri;if(!pr)return;
+const k=+(el.dataset.k||0);const host=k===2?el.closest('.grp'):(el.closest('.btn')||el);
+const s={el,host,cv,ctx:cv.getContext('2d'),pr,h:0,p:0,m:[.5,.5],pp:[.5,.5],pt:9,k,res:+(el.dataset.res||1),seed:Math.random()*100,vis:true,th:0,tp:0,r:0,ph:0,ms:[.5,.5],ua:[0,0,0,0],qt:-99};
+el.__s=s;io.observe(el);surfs.push(s);
+const rr=parseFloat(getComputedStyle(k===2?el:host).borderTopLeftRadius)||0;s.r=rr;
+const loc=e=>{const r=el.getBoundingClientRect();return[(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height];};
+if(k===1){const box=el.closest('.app,.mcard')||el;
+box.addEventListener('pointermove',e=>{s.m=loc(e);s.th=1;});box.addEventListener('pointerleave',()=>{s.th=0;});
+box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;s.pp=loc(e);s.pt=0;s.tp=1;});
+addEventListener('pointerup',()=>s.tp=0);return;}
+host.addEventListener('pointerenter',()=>{s.th=1;});
+host.addEventListener('pointerleave',()=>{s.th=0;s.tp=0;});
+host.addEventListener('pointermove',e=>{s.m=loc(e);});
+host.addEventListener('pointerdown',e=>{s.m=loc(e);s.pp=s.m.slice();s.pt=0;s.tp=1;});
+host.addEventListener('pointerup',()=>{s.tp=0;});
+host.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){s.tp=1;s.pp=[.5,.5];s.pt=0;}});
+host.addEventListener('keyup',()=>{s.tp=0;});}
+window.__reg=reg;window.__morph=(el,ua,instant)=>{const s=el.__s;if(!s)return;s.ua=ua;s.qt=instant?-99:T;};
+document.querySelectorAll('[data-sh]').forEach(reg);
+let last=performance.now();
+function frame(now){const dt0=Math.min(.05,(now-last)/1000);last=now;const dt=dt0/TS;T+=dt;
+let mw=8,mh=8;const list=[];
+for(const s of surfs){if(!s.vis||!s.cv.clientWidth)continue;const w=Math.max(1,Math.round(s.cv.clientWidth*DPR*s.res)),h=Math.max(1,Math.round(s.cv.clientHeight*DPR*s.res));
+if(s.cv.width!==w||s.cv.height!==h){s.cv.width=w;s.cv.height=h;}s.w=w;s.hh=h;mw=Math.max(mw,w);mh=Math.max(mh,h);list.push(s);}
+if(glc.width<mw||glc.height<mh){glc.width=Math.max(glc.width,mw);glc.height=Math.max(glc.height,mh);}
+for(const s of list){const H=s.host,cl=H.classList;const dis=(H.disabled||cl.contains('is-disabled'))?1:0;
+let th=s.th,tp=s.tp;if(cl.contains('is-hover'))th=1;if(cl.contains('is-pressed')){th=1;tp=1;s.pt=(T*.8)%1.6;s.pp=[.5,.5];}
+if(s.k===2&&s.pulse>0){tp=1;s.pulse-=dt;}
+if(dis){th=0;tp=0;}
+s.h+=(th-s.h)*Math.min(1,dt*7);s.p+=(tp-s.p)*Math.min(1,dt*(tp?16:6));s.pt+=dt;s.ph+=dt*(1+1.4*s.h+2*s.p);const mk=Math.min(1,dt*9);s.ms[0]+=(s.m[0]-s.ms[0])*mk;s.ms[1]+=(s.m[1]-s.ms[1])*mk;
+const pr=s.pr,u=pr.u;gl.useProgram(pr.p);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(pr.a);gl.vertexAttribPointer(pr.a,2,gl.FLOAT,false,0,0);
+gl.viewport(0,0,s.w,s.hh);
+gl.uniform2f(u.u_res,s.w,s.hh);gl.uniform1f(u.u_t,T);gl.uniform2f(u.u_m,s.ms[0],s.ms[1]);gl.uniform1f(u.u_ph,s.ph+s.seed);gl.uniform4f(u.u_a,s.ua[0],s.ua[1],s.ua[2],s.ua[3]);gl.uniform1f(u.u_q,Math.max(0,Math.min(1,(T-s.qt)/.22)));gl.uniform1f(u.u_h,s.h);gl.uniform1f(u.u_p,s.p);gl.uniform1f(u.u_d,dis);
+gl.uniform2f(u.u_pp,s.pp[0],s.pp[1]);gl.uniform1f(u.u_pt,s.pt);gl.uniform1f(u.u_k,s.k);gl.uniform1f(u.u_seed,s.seed);gl.uniform1f(u.u_dpr,DPR*s.res);gl.uniform1f(u.u_r,s.r*DPR*s.res);
+gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+s.ctx.globalCompositeOperation='copy';s.ctx.drawImage(glc,0,glc.height-s.hh,s.w,s.hh,0,0,s.w,s.hh);}
+if(TS!==1&&document.getAnimations)document.getAnimations().forEach(a=>{if(a.playbackRate!==1/TS)a.playbackRate=1/TS;});
+requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+/* groups */
+document.querySelectorAll('.grp').forEach(g=>{const ind=g.querySelector('.ind');const segs=[...g.querySelectorAll('.seg')];
+const place=(b,instant)=>{if(window.placeInd)return window.placeInd(g,ind,b,instant);if(instant)ind.style.transition='none';ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`;if(instant){ind.offsetWidth;ind.style.transition='';}};
+const cur=()=>segs.find(b=>b.getAttribute('aria-checked')==='true')||segs[0];
+segs.forEach((b,i)=>b.addEventListener('click',()=>{if(b.getAttribute('aria-checked')==='true')return;segs.forEach(x=>x.setAttribute('aria-checked',x===b?'true':'false'));place(b);if(ind.__s)ind.__s.pulse=.18;if(window.onSeg)window.onSeg(g,i,b);}));
+g.addEventListener('keydown',e=>{const i=segs.indexOf(cur());let j=-1;if(e.key==='ArrowRight')j=(i+1)%segs.length;if(e.key==='ArrowLeft')j=(i-1+segs.length)%segs.length;if(j>=0){segs[j].click();segs[j].focus();}});
+const init=()=>place(cur(),true);(document.fonts?document.fonts.ready:Promise.resolve()).then(init);addEventListener('resize',init);init();});
+/* prototype: toast + alert */
+const toastEl=document.getElementById('toast'),modal=document.getElementById('modal');let tT=0;
+window.toast=t=>{toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>toastEl.classList.remove('show'),1900*TS);};
+document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.hasAttribute('data-alert')){modal.classList.add('show');return;}
+if(b.hasAttribute('data-close'))modal.classList.remove('show');
+if(b.dataset.toast)toast(b.dataset.toast);});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
+document.querySelectorAll('.al-demo .btn').forEach(b=>b.addEventListener('click',()=>{}));
+/* slow motion */
+const sb=document.getElementById('slow');sb.addEventListener('click',()=>{window.TS=window.TS===1?4:1;sb.setAttribute('aria-pressed',window.TS!==1);if(window.TS===1&&document.getAnimations)document.getAnimations().forEach(a=>a.playbackRate=1);});
+/* redlines */
+function annotate(box){const mk=box.querySelector('.marks');mk.innerHTML='';const B=box.getBoundingClientRect();
+const R=el=>{const r=el.getBoundingClientRect();return{l:r.left-B.left,t:r.top-B.top,r:r.right-B.left,b:r.bottom-B.top,w:r.width,h:r.height};};
+const line=(x,y,w,h)=>{const d=document.createElement('div');d.className='mk';Object.assign(d.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});mk.appendChild(d);};
+const H=(x,y,w,lab,below)=>{line(x,y,w,1);line(x,y-3,1,7);line(x+w-1,y-3,1,7);tag(x+w/2,below?y+11:y-10,lab);};
+const V=(x,y,h,lab,right)=>{line(x,y,1,h);line(x-3,y,7,1);line(x-3,y+h-1,7,1);tag(right?x+22:x-22,y+h/2,lab);};
+const tag=(x,y,s)=>{const d=document.createElement('div');d.className='mtag';d.textContent=s;Object.assign(d.style,{left:x+'px',top:y+'px'});mk.appendChild(d);};
+const band=(x,y,w,h)=>{const d=document.createElement('div');d.className='band';Object.assign(d.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});mk.appendChild(d);};
+if(box.dataset.a==='btn'){const b=box.querySelector('.btn'),r=R(b),i=R(b.querySelector('.ic')),l=R(b.querySelector('.lb'));
+band(r.l,r.t,i.l-r.l,r.h);band(i.r,r.t,l.l-i.r,r.h);band(l.r,r.t,r.r-l.r,r.h);
+H(r.l,r.t-16,i.l-r.l,SPEC.px);H(i.l,r.t-16,i.w,SPEC.ic);H(i.r,r.t-34,l.l-i.r,SPEC.gap);H(r.l,r.b+16,r.w,'W hug · min '+SPEC.minw,true);
+V(r.r+16,r.t,r.h,SPEC.h,true);tag(r.l-20,r.t-6,'r '+SPEC.r);tag(l.l+l.w/2,r.b+42,SPEC.type);}
+else{const b=box.querySelector('.btn'),r=R(b),g=box.querySelector('.grp'),G=R(g),sg=R(g.querySelector('.seg'));
+H(r.l,r.b+16,r.w,SPEC.h,true);V(r.l-16,r.t,r.h,SPEC.h);
+H(G.l,G.b+16,G.w,'W '+Math.round(G.w/1.4),true);V(G.r+16,G.t,G.h,SPEC.gh,true);V(G.r+50,sg.t,sg.h,SPEC.sh,true);band(G.l,G.t,G.w,sg.t-G.t);tag(G.l+G.w/2,G.t-12,'pad '+SPEC.gpad);}}
+const annotateAll=()=>document.querySelectorAll('.ana-box').forEach(annotate);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(annotateAll,80));addEventListener('resize',annotateAll);
+
+
+window.placeInd=(g,ind,b,instant)=>{const pad=parseFloat(getComputedStyle(g).getPropertyValue('--gpad'))||5;const W=g.clientWidth-2*pad;
+ ind.style.width=W+'px';const nx0=(b.offsetLeft-pad)/W,nx1=(b.offsetLeft-pad+b.offsetWidth)/W;const prev=ind.__ua||[nx0,nx1];
+ ind.__ua=[nx0,nx1];const go=()=>window.__morph&&window.__morph(ind,[nx0,nx1,prev[0],prev[1]],instant);if(ind.__s)go();else requestAnimationFrame(go);};
+const fmts=['SVG','PNG @2x','PDF'];let fi=1;
+window.onSeg=(g,i)=>{if(g.closest('.tm'))fi=i;};
+document.getElementById('exp').addEventListener('click',()=>toast('Exported 4 frames as '+fmts[fi]));
+
+</script></body></html>
