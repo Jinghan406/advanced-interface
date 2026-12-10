@@ -295,10 +295,10 @@ const swatch=(c,n)=>`<span class="sw" style="background:${c}"></span>${c}${n?' Â
 .wb-v.melting{filter:url(#goo-flat)}
 .wb-v .lc{display:inline-block;will-change:transform,filter,opacity}
 .wb-v .lc.in{animation:lcIn .9s cubic-bezier(.2,.8,.2,1) backwards}
-.wb-v .lc.out{position:absolute;animation:lcOut 1s cubic-bezier(.55,0,.8,.4) forwards}
+.wb-v .lc.out{position:absolute;animation:lcOut .55s cubic-bezier(.55,0,.8,.4) forwards}
 .wb-v .lw{position:relative;display:flex;justify-content:center}
 @keyframes lcIn{0%{opacity:0;transform:translateY(-16px) scaleY(1.25);filter:blur(10px)}60%{opacity:1;filter:blur(2px)}100%{opacity:1;transform:none;filter:blur(0)}}
-@keyframes lcOut{0%{opacity:1;transform:none;filter:blur(0)}35%{transform:translateY(6px) scaleY(1.15);filter:blur(3px)}100%{opacity:0;transform:translateY(60px) scaleY(2.2) scaleX(.5);filter:blur(10px)}}
+@keyframes lcOut{0%{opacity:.4;transform:translateY(26px) scaleY(1.35);filter:blur(3px)}100%{opacity:0;transform:translateY(84px) scaleY(2.2) scaleX(.5);filter:blur(10px)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <filter id="wax" x="-10%" y="-40%" width="120%" height="180%" color-interpolation-filters="sRGB">
@@ -325,8 +325,8 @@ function meltLetters(tb){const chars=new Map();tb.btns.forEach(b=>{const cs=spli
 function lavaLabel(txt,el,first){let w=el.querySelector('.lw');if(!w){el.textContent='';w=h('span','lw');el.appendChild(w)}
   if(!first){el.classList.add('melting');clearTimeout(el._mt);el._mt=setTimeout(()=>el.classList.remove('melting'),1700)}
   const old=[...w.querySelectorAll('.lc:not(.out)')];const ow=w.getBoundingClientRect().left;
-  old.forEach((c,i)=>{const r=c.getBoundingClientRect();c.style.left=(r.left-ow)+'px';c.classList.add('out');c.style.animationDelay=(Math.random()*.25).toFixed(2)+'s';setTimeout(()=>c.remove(),1400)});
-  [...txt].forEach((ch,i)=>{const s=h('span','lc'+(first?'':' in'),ch);s.style.animationDelay=(.25+i*.05)+'s';w.appendChild(s)})}
+  old.forEach((c,i)=>{const r=c.getBoundingClientRect();c.style.left=(r.left-ow)+'px';c.classList.add('out');c.style.animationDelay=(i*.015).toFixed(3)+'s';setTimeout(()=>c.remove(),800)});
+  [...txt].forEach((ch,i)=>{const s=h('span','lc'+(first?'':' in'),ch);s.style.animationDelay=(.08+i*.045)+'s';w.appendChild(s)})}
 </script>
 
 <style>

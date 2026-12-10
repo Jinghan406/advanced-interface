@@ -57,12 +57,14 @@ h1{margin:0; font-weight:300; font-size:clamp(34px,5.2vw,52px); line-height:1.05
 .morph{position:relative; width:300px; height:300px; margin-top:-18px}
 .morph svg{position:absolute; inset:0; margin:0}
 .type{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; visibility:hidden}  /* measuring only */
-.type .row{display:flex; white-space:pre; font:700 46px/1 var(--type); letter-spacing:.02em}
+.type .row{display:flex; white-space:pre; font:700 34px/1 var(--type); letter-spacing:.01em}
 .type span{display:inline-block; opacity:0; color:var(--pure);
   transform-origin:50% 78%; will-change:transform,filter,opacity}
 .cell{fill:var(--white)}
 .stage:hover .cell{fill:var(--pure)}
 .glyph{font-family:var(--type); font-weight:700}
+.cword{color:var(--white)}
+.stage:hover .cword{color:var(--pure)}
 
 .foot{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px 20px}
 .states{display:flex; gap:12px; font:500 10px/1 var(--mono); letter-spacing:.14em; color:var(--g3)}
@@ -84,10 +86,10 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
   <header class="top">
     <div class="eyebrow">ADVANCED INTERFACE · WEEK 1 · TONE: MINIMAL</div>
     <h1>Cluster &amp; Mass</h1>
-    <p class="lede">Black, white, three greys. Nothing is drawn but circles — one loader stays a soft body that never repeats a silhouette, the other spends its whole run turning a single dot into a word. The shape is a by-product of where things are, never a frame that plays back.</p>
+    <p class="lede">Black, white, three greys. Nothing is drawn but circles — one loader stays a soft body that never repeats a silhouette until it pours itself into the word COMPLETE, the other spends its whole run turning a single dot into that word. The shape is a by-product of where things are, never a frame that plays back.</p>
     <div class="keys">
       <span><b>Hover</b> — the bodies brighten, the frame appears</span>
-      <span><b>Click</b> — run, click again to reset</span>
+      <span><b>Click</b> — run, click again to finish, once more to reset</span>
       <span><b>Mass</b> fills itself on an exponential curve</span>
     </div>
   </header>
@@ -102,6 +104,7 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
           <defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/>
             <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/></filter></defs>
           <g class="blobs"></g>
+          <g class="cword"><text x="150" y="150" text-anchor="middle" dominant-baseline="central" class="glyph" font-size="34" fill="currentColor">COMPLETE</text></g>
         </svg>
         <div class="word">idle</div>
         <div class="hint">CLICK TO RUN</div>
@@ -118,7 +121,7 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
 
     <article class="card" data-id="resolve">
       <div class="head"><h2>Mass</h2><span class="kind">DETERMINATE</span></div>
-      <p class="note">Zero is one dot. It stretches, tears into six bodies that swim out, then each body pours itself into one letter and hardens — until DESIGN stands still. It runs and restarts by itself.</p>
+      <p class="note">Zero is empty. A dot appears, stretches, tears into bodies that swim out, then each body pours itself into one letter and hardens until COMPLETE stands still. It runs and restarts by itself.</p>
       <div class="stage is-zero" tabindex="0" role="progressbar" aria-label="Mass, determinate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="frame"></div>
         <div class="morph">
@@ -127,10 +130,10 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
               <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/></filter></defs>
             <g class="blobs" style="filter:url(#goo2)"></g>
           </svg>
-          <div class="type" aria-hidden="true"><div class="row"><span>D</span><span>E</span><span>S</span><span>I</span><span>G</span><span>N</span></div></div>
+          <div class="type" aria-hidden="true"><div class="row"><span>C</span><span>O</span><span>M</span><span>P</span><span>L</span><span>E</span><span>T</span><span>E</span></div></div>
         </div>
         <div class="index">( 000 )</div>
-        <div class="word">a dot</div>
+        <div class="word"></div>
         <div class="hint">RUNS ON ITS OWN · CLICK TO RESTART</div>
       </div>
       <div class="foot">
@@ -146,7 +149,7 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
 
   <div class="colophon">
     <div>WEEK1-03</div>
-    <div>MINIMAL SKETCH<br>SOFT BODIES · MERGE AND PART · SET A WORD<br>NO COLOUR · NO GRADIENT · NO SHADOW</div>
+    <div>MINIMAL SKETCH<br>SOFT BODIES · MERGE AND PART · SET THE WORD COMPLETE<br>NO COLOUR · NO GRADIENT · NO SHADOW</div>
   </div>
   <footer>Both indicators are built from circles under one blur-and-threshold filter, so their outline is computed rather than drawn — which is why no two frames repeat. Mass measures the live type on load, so the bodies always land on the real letter positions in Poppins Bold rather than on hard-coded coordinates. State is reported to screen readers, each stage takes Enter or Space, and the three labels under a stage are buttons for holding a single state still.</footer>
 </div>
@@ -185,31 +188,50 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
       {r:19, ax:44, ay:36, fx:0.59, fy:0.43, p:0.7},
       {r:15, ax:24, ay:26, fx:0.71, fy:0.61, p:4.2}
     ];
+    /* complete: the bodies run to the letter positions and pour themselves into the word */
+    const svg = stage.querySelector('svg'), defs = svg.querySelector('defs');
+    const cf = document.createElementNS(NS,'filter');
+    cf.setAttribute('id','cgoo'+Math.random().toString(36).slice(2,6));
+    cf.setAttribute('filterUnits','userSpaceOnUse'); cf.setAttribute('x',-20); cf.setAttribute('y',-20); cf.setAttribute('width',340); cf.setAttribute('height',340);
+    cf.innerHTML = '<feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11"/>';
+    defs.appendChild(cf);
+    const cblur = cf.firstChild, cword = stage.querySelector('.cword'), ctext = cword.querySelector('text');
+    let doneAt = 0, wasDone = false;
+    const XS = [-104,-74,-42,-12,16,44,72,102];
     return {
       remeasure(){},
+      animating(){ return wasDone && performance.now() - doneAt < 1700; },
       draw(t, state){
         const zero = state === 'zero', done = state === 'complete';
-        const n = zero ? 3 : 7;
+        if(done && !wasDone){ doneAt = performance.now(); }
+        wasDone = done;
+        const k = done ? cl((performance.now() - doneAt) / 1500) : 0;
+        if(!done){ cword.style.display = 'none'; }
         circles.forEach((c,i)=>{
           const s = seeds[i];
-          if(i >= n){ c.setAttribute('r', 0); return; }
-          let x, y, r;
-          if(done){                                  // settle into one body and hold
-            const a = (i/7) * Math.PI*2;
-            x = C + Math.cos(a) * 20; y = C + Math.sin(a) * 20; r = 34;
-          } else if(zero){
-            const a = (i/3) * Math.PI*2;
-            x = C + Math.cos(a) * 9; y = C + Math.sin(a) * 9; r = 15;
-          } else {
-            const wob = 1 + 0.26 * Math.sin(t * (0.6 + i*0.11) + s.p*1.9);
-            x = C + Math.sin(t * s.fx + s.p) * s.ax;
-            y = C + Math.cos(t * s.fy + s.p * 1.7) * s.ay;
-            r = s.r * wob;
+          if(zero){ c.setAttribute('r', 0); return; }
+          const wob = 1 + 0.26 * Math.sin(t * (0.6 + i*0.11) + s.p*1.9);
+          let x = C + Math.sin(t * s.fx + s.p) * s.ax;
+          let y = C + Math.cos(t * s.fy + s.p * 1.7) * s.ay;
+          let r = s.r * wob;
+          if(done){
+            const run = eio(seg(k, 0, 0.45)), sink = eio(seg(k, 0.35, 0.8));
+            x = mix(x, C + XS[i] * 0.95, run); y = mix(y, C, run);
+            r = mix(r, 15, run) * (1 - sink);
           }
           c.setAttribute('cx', x.toFixed(1));
           c.setAttribute('cy', y.toFixed(1));
           c.setAttribute('r', Math.max(0, r).toFixed(1));
         });
+        if(done){
+          const grow = seg(k, 0.25, 0.85), harden = seg(k, 0.3, 1);
+          cword.style.display = '';
+          cblur.setAttribute('stdDeviation', (0.2 + 7.8 * Math.pow(1 - harden, 1.6)).toFixed(2));
+          if(harden >= 1) cword.removeAttribute('filter'); else cword.setAttribute('filter','url(#'+cf.id+')');
+          const sc = mix(0.55, 1, back(grow));
+          ctext.setAttribute('transform','translate(150 150) scale('+sc.toFixed(3)+') translate(-150 -150)');
+          ctext.style.opacity = cl(grow * 1.6).toFixed(2);
+        }
       }
     };
   }
@@ -251,19 +273,19 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
       return {f, blur, g, body, text};
     });
 
-    const FY = [0.43,0.21,0.53,0.29,0.61,0.35];
-    const PH = [0.0, 1.7, 3.1, 4.6, 2.2, 5.4];
-    const L0 = 0.54, LW = 0.24, LS = 0.036;       // letters set, overlapping windows (on u)
-    const ROT = [-14, 0, 18, 0, -9, 0];
+    const FY = [0.43,0.21,0.53,0.29,0.61,0.35,0.47,0.25];
+    const PH = [0.0, 1.7, 3.1, 4.6, 2.2, 5.4, 0.9, 3.8];
+    const L0 = 0.54, LW = 0.22, LS = 0.028;       // letters set, overlapping windows (on u)
+    const ROT = [-14, 0, 18, 0, -9, 0, 12, 0];
 
-    let L = [], FS = 46;
+    let L = [], FS = 34;
     function remeasure(){
       const bb = morph.getBoundingClientRect();
       if(!bb.width) return;
       const k = 300 / bb.width;
       const row = stage.querySelector('.type .row');
       const cs  = getComputedStyle(row);
-      const fs  = parseFloat(cs.fontSize) || 46;
+      const fs  = parseFloat(cs.fontSize) || 34;
       let base = fs * 0.83, capA = fs * 0.70, capD = 0;     // fallbacks
       try{
         const ctx = document.createElement('canvas').getContext('2d');
@@ -299,8 +321,6 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
       /* —— zero: a single dot, at rest —— */
       if(zero){
         hideSwarm();
-        blobs[0].setAttribute('cx', C); blobs[0].setAttribute('cy', C);
-        blobs[0].setAttribute('rx', 11); blobs[0].setAttribute('ry', 11);
         cells.forEach(c=>{ c.g.style.display = 'none'; });
         return;
       }
@@ -336,7 +356,7 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
       const pulse   = 1 + 0.35 * Math.sin(u * 60) * (1 - breath) * (u > 0 ? 1 : 0);
 
       for(let i=0;i<N;i++){
-        const g    = L[i] || {x:C, y:C, base:C+16, w:30, h:32};
+        const g    = L[i] || {x:C, y:C, base:C+12, w:24, h:26};
         const cell = cells[i];
         const tear = eo(seg(u, 0.15 + i*0.014, 0.29 + i*0.014));
         const pull = mix(0.30 * stretch, 1, tear) * (1 - 0.78 * collapse);
@@ -431,11 +451,11 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
     let mode = 'zero', value = 0, t = Math.random()*20, auto = det, hold = 0;
 
     const WORD = {
-      cluster: {zero:'idle', progress:'loading', complete:'done'},
-      resolve: {zero:'a dot', progress:'setting', complete:'design'}
+      cluster: {zero:'', progress:'loading', complete:''},
+      resolve: {zero:'', progress:'setting', complete:''}
     }[id];
     const HINT = {
-      cluster: {zero:'CLICK TO RUN', progress:'CLICK TO RESET', complete:'CLICK TO RESET'},
+      cluster: {zero:'CLICK TO RUN', progress:'CLICK TO FINISH', complete:'CLICK TO RESET'},
       resolve: {zero:'CLICK TO RUN', progress:'RUNS ON ITS OWN · CLICK TO RESTART', complete:'RESTARTING…'}
     }[id];
 
@@ -468,7 +488,7 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
       auto = true; hold = 0; set('progress', 0);
     }
     function activate(){
-      if(!det){ mode === 'progress' ? set('zero') : run(); return; }
+      if(!det){ mode === 'zero' ? run() : mode === 'progress' ? set('complete') : set('zero'); return; }
       run();
     }
     stage.addEventListener('click', ()=>activate());
@@ -496,6 +516,7 @@ footer{font-size:12.5px; color:var(--g2); max-width:72ch}
           }
         }
         if(mode === 'progress') geo.draw(t, mode, value);
+        else if(mode === 'complete' && geo.animating && geo.animating()){ if(!reduce) t += dt; geo.draw(t, mode, value); }
       }
     });
 
