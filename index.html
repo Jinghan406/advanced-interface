@@ -2,198 +2,149 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaby · Matter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0b0b;--card:#141414;--ink:#f2f2f2;--dim:#8a8a8a;--line:#222}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1480px;margin:0 auto;padding:0 max(2.4vw,16px)}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:44px 0 26px}
+h1{margin:0;font:600 clamp(44px,6vw,76px)/.95 'Inter Tight',Inter,sans-serif;letter-spacing:-.04em}
+.lede{margin:12px 0 0;color:var(--dim);max-width:52ch;font-size:16px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.weeks{font-size:14px;color:var(--dim);text-decoration:none}
+.weeks:hover{color:var(--ink)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font:500 14px Inter,sans-serif;color:var(--dim);background:var(--card);border:0;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.tab span{opacity:.55;margin-left:6px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:236px;grid-auto-flow:row dense;gap:12px;padding-bottom:60px}
+.card{position:relative;grid-row:span 2;border-radius:24px;overflow:hidden;background:var(--card);isolation:isolate}
+.card.s,.card.w{grid-row:span 1}
+.card[hidden]{display:none}
+.vp{position:absolute;inset:0;overflow:hidden}
+.vp iframe{position:absolute;left:0;top:0;border:0;width:1280px;height:900px;transform-origin:0 0;opacity:0;transition:opacity .35s}
+.vp iframe.on{opacity:1}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:grayscale(.2);transition:opacity .35s}
+.card.live .ph{opacity:0}
+.cap{position:absolute;left:18px;bottom:14px;z-index:2;display:flex;gap:8px;align-items:baseline;font-size:13px;pointer-events:none;color:var(--capc,#f2f2f2)}
+.cap b{font:600 14px 'Inter Tight',Inter,sans-serif}
+.cap i{font-style:normal;opacity:.55}
+.open{position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:15px;color:var(--capc,#f2f2f2);background:color-mix(in srgb,var(--capb,#000) 55%,transparent);opacity:0;transition:opacity .2s}
+.card:hover .open,.open:focus-visible{opacity:1}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:200px}.side{align-items:flex-start}}
+</style>
 </head>
 <body>
-<title>Gaby · Advanced Interface</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Fragment+Mono&display=swap">
-<style>
-/* Layout: a studio index. Weeks stack as chapters; each set is a card whose cover is a capture of the prototype itself. A card opens the submitted prototype; a second link opens its Figma frame. */
-:root {
-  --bg: #f5f5f3; --surface: #ffffff; --fg: #17181b; --soft: #6c6e74; --line: #e3e3df; --accent: #2f55ff;
-  --ui: "Onest", "Helvetica Neue", Arial, sans-serif; --mono: "Fragment Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111214; --surface: #191a1d; --fg: #ededee; --soft: #9a9ca3; --line: #2a2b30; --accent: #7d95ff; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg: #111214; --surface: #191a1d; --fg: #ededee; --soft: #9a9ca3; --line: #2a2b30; --accent: #7d95ff; color-scheme: dark; }
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font: 400 15px/1.55 var(--ui); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-.wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(16px, 4vw); padding-block: 48px 96px; display: grid; gap: 64px; }
-
-.intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; }
-.eyebrow { font: 400 12px/1.4 var(--mono); color: var(--soft); letter-spacing: .04em; margin: 0 0 18px; }
-h1 { font: 500 clamp(44px, 7vw, 84px)/.95 var(--ui); letter-spacing: -.045em; margin: 0; text-wrap: balance; }
-.intro p { margin: 0; color: var(--soft); max-width: 46ch; }
-.weeknav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-.weeknav a { font: 500 13px var(--ui); text-decoration: none; border: 1px solid var(--line); background: var(--surface); padding: 7px 13px; border-radius: 999px; }
-.weeknav a:hover { border-color: var(--fg); }
-
-.weeks { display: grid; gap: 72px; }
-.week { display: grid; gap: 22px; scroll-margin-top: 24px; }
-.whead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; border-top: 1px solid var(--fg); padding-top: 16px; }
-.wnum { font: 400 13px var(--mono); color: var(--soft); }
-.whead h2 { font: 500 30px/1.1 var(--ui); letter-spacing: -.025em; margin: 0; }
-.whead .brief { grid-column: 2; margin: 0; color: var(--soft); font-size: 14px; max-width: 64ch; }
-.whead > a { font: 400 12px var(--mono); color: var(--accent); text-decoration: none; white-space: nowrap; }
-.whead > a:hover { text-decoration: underline; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 18px; }
-.set { display: grid; gap: 10px; align-content: start; min-width: 0; }
-.cover { display: block; position: relative; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-.cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.cover:hover img { transform: scale(1.035); }
-.cover .go { position: absolute; right: 10px; bottom: 10px; font: 500 12px var(--ui); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 6px 11px; opacity: 0; transform: translateY(4px); transition: .25s; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
-.cover:hover .go, .cover:focus-visible .go { opacity: 1; transform: none; }
-.cover:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.meta { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-.meta b { font: 500 16px/1.3 var(--ui); }
-.meta span { font: 400 12px var(--mono); color: var(--soft); text-align: right; }
-.note { margin: -4px 0 0; font-size: 13.5px; color: var(--soft); }
-.links { display: flex; gap: 6px; flex-wrap: wrap; }
-.links a { font: 400 11.5px var(--mono); text-decoration: none; color: var(--soft); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
-.links a:hover { color: var(--fg); border-color: var(--fg); }
-.links a:focus-visible, .weeknav a:focus-visible, .whead > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 720px) { .intro { grid-template-columns: 1fr; } .whead { grid-template-columns: 1fr; } .whead .brief { grid-column: 1; } }
-@media (prefers-reduced-motion: reduce) { .cover img, .cover .go { transition: none; } }
-
-/* in-page viewer */
-[hidden] { display: none !important; }
-button.cover { padding: 0; cursor: pointer; width: 100%; font: inherit; color: inherit; }
-.links button { font: 400 11.5px var(--mono); color: var(--soft); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; cursor: pointer; }
-.links button:hover { color: var(--fg); border-color: var(--fg); }
-.viewer { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: grid; grid-template-rows: auto 1fr; padding-top: env(safe-area-inset-top, 0px); }
-.vbar { display: flex; align-items: center; gap: 10px; padding: 10px max(16px, 2vw); border-bottom: 1px solid var(--line); background: var(--surface); min-width: 0; }
-.vbar button, .vbar a { font: 500 13px var(--ui); color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; text-decoration: none; white-space: nowrap; }
-.vbar button:hover, .vbar a:hover { border-color: var(--fg); }
-.vbar button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.vbar :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.vtitle { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: baseline; overflow: hidden; }
-.vtitle b { font: 500 15px var(--ui); white-space: nowrap; }
-.vtitle span { font: 400 12px var(--mono); color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vvars { display: flex; gap: 6px; }
-.viewer iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--surface); }
-@media (max-width: 720px) { .vtitle span, .vbar .wide { display: none; } }
-</style>
-
 <div class="wrap">
-  <header class="intro">
-    <div>
-      <p class="eyebrow">ArtCenter · Form and Content · FA2026 · Dan Park</p>
-      <h1>Advanced Interface</h1>
-    </div>
-    <div>
-      <p>Gaby Feng's weekly UI component studies. Each week is one component type, drawn in Figma and built as a working prototype, in several tones.</p>
-      <nav class="weeknav" id="weeknav" aria-label="Weeks"></nav>
-    </div>
-  </header>
-  <div class="weeks" id="weeks"></div>
-</div>
-
-<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="v-name">
-  <div class="vbar">
-    <button type="button" id="v-back">← All work</button>
-    <div class="vtitle"><b id="v-name"></b><span id="v-meta"></span></div>
-    <div class="vvars" id="v-vars"></div>
-    <a id="v-fig" class="wide" href="#" target="_blank" rel="noopener">Figma ↗</a>
-    <button type="button" id="v-prev" aria-label="Previous set">←</button>
-    <button type="button" id="v-next" aria-label="Next set">→</button>
+<header>
+  <div>
+    <h1>Matter</h1>
+    <p class="lede">Nine weeks of UI components, sorted by what they are made of. Everything below is live: hover it, press it, drag it.</p>
   </div>
-  <iframe id="v-frame" title="Prototype"></iframe>
+  <div class="side">
+    <a class="weeks" href="weeks.html">Week by week ↗</a>
+    <div class="tabs" id="tabs" role="group" aria-label="Material"></div>
+  </div>
+</header>
+<main class="grid" id="grid"></main>
 </div>
-
-
 <script>
-/* To add a week: put a new entry at the top of WEEKS, its pages under p/ and its covers under covers/. */
-const FIG = 'https://www.figma.com/design/i4NyKNmLDgHOhEJ0ypeuO6/week1-Progress-Bar?node-id=';
-const WEEKS = [
-  { id: 'w9', n: 'Week 9', title: 'Navigation', page: '', brief: 'Two navigation systems: a vertical sidebar with expanded and collapsed states, and a horizontal tab bar (regular with category headers + compact phone); icon + text, category headers and a trailing badge, icon or text slot; enabled, hover, pressed and selected, with full spec.', sets: [ { id: 'w9-silk', name: 'Silk', tone: 'Ethereal', fig: '', note: 'lull, a sleep app: pearl satin breathes behind the nav, pinches into creases at the selected item and lifts into a pillow on hover; labels ride the cloth.' }, { id: 'w9-fluted', name: 'Fluted', tone: 'Elegant', fig: '', note: 'Reed & Light, an interiors studio tool: reeded glass over a warm mesh, a pool of colour gathers behind the selection, labels fold through the reeds under the pointer.' } ] },
-  { id: 'w8', n: 'Week 8', title: 'Buttons', page: '', brief: 'Two sets of a button system: primary, secondary, tertiary and destructive; icon + text, text only, icon only and a single-select button group; enabled, hover, pressed and disabled, with full spec.', sets: [ { id: 'w8-mercury', name: 'Mercury', tone: 'Luxurious', fig: '', note: 'Private banking in liquid chrome: the primary is a live pool of mercury; every press sends a ripple across the metal.' }, { id: 'w8-truchet', name: 'Truchet', tone: 'Quirky', fig: '', note: 'Truchet tiles re-route toward the pointer; selection un-tiles and re-tiles itself, corners swap on hover.' } ] },
-  { id: 'w7', n: 'Week 7', title: 'Toolbar', page: '', brief: 'Two sets of a toolbar system: left, center or right aligned; icon, text, and icon + text buttons; enabled, hover and pressed, with full spec.', sets: [ { id: 'w7-lava', name: 'Lava', tone: 'Minimal', fig: '', note: 'A lava lamp: wax convects in a glass vessel and rises to cradle the hovered tool; press boils it.' }, { id: 'w7-thermal', name: 'Thermal', tone: 'Futuristic', fig: '', note: 'Infrared sensor grid in ironbow; isotherms bloom from the hovered tool and a press pulses outward.' } ] },
-  { id: 'w6', n: 'Week 6', title: 'Menus', page: '', brief: 'Two sets of a menu system: single line, left icon, right icon, shortcut, badge, sections and submenu; enabled, hover and pressed, with full spec.', sets: [ { id: 'w6-lava', name: 'Lava', tone: 'Minimal', fig: '', note: 'Wax seeps between rows; letters melt near the pointer over a black-and-white photo archive.' }, { id: 'w6-hologram', name: 'Hologram', tone: 'Futuristic', fig: '', note: 'A headset menu over a rainy night market drives a 3D courier drone that explodes into parts.' } ] },
-  { id: 'w5', n: 'Week 5', title: 'Lists', page: '274-2',
-    brief: 'Two sets of a list system: leading icon, avatar or thumbnail, one or two lines, trailing text or icon; one row navigates deeper, one expands; enabled, hover and pressed, with full spec.',
-    sets: [
-      { id: 'w5-lava', name: 'Lava', tone: 'Minimal', fig: '276-2', note: 'Wax seeps into the hovered row; the title carries up into the next level.' },
-      { id: 'w5-telemetry', name: 'Telemetry', tone: 'Futuristic', fig: '296-2', note: 'Station console: signal-red brackets lock on, values re-resolve, levels wipe in.' }
-    ] },
-  { id: 'w4', n: 'Week 4', title: 'Sliders', page: '248-2',
-    brief: 'Three sets of a stepped and a continuous slider, each with hover, pressed and drag states, the value always readable, and full spec.',
-    sets: [
-      { id: 'w4-elastic', name: 'Elastic', tone: 'Playful', fig: '254-2', note: 'A rubber band that sags, twangs and swings its value tag.' },
-      { id: 'w4-lava', name: 'Lava', tone: 'Minimal', fig: '255-2', note: 'Wax in a glass pipe; a living body that never repeats its shape.' },
-      { id: 'w4-aurora', name: 'Aurora', tone: 'Ethereal', fig: '261-2', note: 'An aurora curtain rises to the thumb, drifts and ripples.' }
-    ] },
-  { id: 'w3', n: 'Week 3', title: 'Selectors', page: '224-2',
-    brief: 'Four sets of a switch, a checkbox and a radio button, each in a list with labels, off → on and back, with full spec.',
-    sets: [
-      { id: 'w3-lava', name: 'Lava', tone: 'Minimal', fig: '224-3', note: 'Liquid metaballs pour, drop and drift between states.' },
-      { id: 'w3-precision', name: 'Precision', tone: 'Futuristic', fig: '238-2', note: 'Graphite and one band of light; every control morphs.' },
-      { id: 'w3-ink', name: 'Ink line', tone: 'Intimate', fig: '239-2', note: 'Pen-drawn controls that ink on and erase backward.' },
-      { id: 'w3-rally', name: 'Rally', tone: 'Energetic', fig: '229-2', note: 'Sports poster: slam switch, stamp check, bouncing ball.' }
-    ] },
-  { id: 'w2', n: 'Week 2', title: 'Badges & Tooltips', page: '95-2',
-    brief: 'Five sets of a badge and a tooltip. Badge: dot and with content, in and out. Tooltip: plain and rich with an action.',
-    sets: [
-      { id: 'w2-bud-drip', name: 'Bud & Drip', tone: 'Minimal', fig: '95-3', note: 'A badge buds off the icon; a tooltip drips into place.',
-        vars: [['Dark', 'w2-bud-drip'], ['Light', 'w2-bud-drip-light'], ['Colour', 'w2-bud-drip-colour']] },
-      { id: 'w2-emote-chat', name: 'Emote & Chat', tone: 'Playful', fig: '121-2', note: 'Pixel farm: emote bubbles and a dialogue box.' },
-      { id: 'w2-lock-on', name: 'Lock-on & Callout', tone: 'Futuristic', fig: '146-2', note: 'Starship HUD with brackets that lock on.' },
-      { id: 'w2-circled-noted', name: 'Circled & Noted', tone: 'Intimate', fig: '154-2', note: 'A notebook: red-pen circles and sticky notes.' },
-      { id: 'w2-seal-card', name: 'Seal & Card', tone: 'Luxurious', fig: '173-2', note: 'Hotel concierge: gold coins and a wax-sealed card.' }
-    ] },
-  { id: 'w1', n: 'Week 1', title: 'Progress Indicators', page: '0-1',
-    brief: 'Three sets of an indeterminate and a determinate indicator, through zero, progress and complete.',
-    sets: [
-      { id: 'w1-cluster', name: 'Cluster & Mass', tone: 'Minimal', fig: '2-68', note: 'Soft bodies merge and part, then set the word DESIGN.' },
-      { id: 'w1-lens', name: 'Lens & Column', tone: 'Elegant', fig: '2-2', note: 'Rendered optical glass: a lens and a vial of water.' },
-      { id: 'w1-uplink', name: 'Uplink & Core', tone: 'Cyberpunk', fig: '2-35', note: 'A neon HUD: a charge runs the track, a ring fills.' }
-    ] }
+{
+const MAT=[['all','All'],['liquid','Liquid'],['solid','Solid'],['light','Light'],['energy','Energy'],['mark','Mark']];
+// id, name, component, week, material, selector, size (l = large, w = wide strip, s = small)
+const IT=[
+['w7-lava','Lava lamp','Toolbar',7,'liquid','.dstage .win, .dstage','l'],
+['w1-cluster','Cluster & Mass','Progress',1,'liquid','.pair','l'],
+['w3-lava','Lava','Switch',3,'liquid','#sw-stage','s'],
+['w4-lava','Lava','Slider',4,'liquid','#s-cont','w'],
+['w2-bud-drip','Bud & Drip','Tooltip',2,'liquid','#drip-stage','w'],
+['w6-lava','Lava','Menu',6,'liquid','#win','l'],
+['w5-lava','Lava','List',5,'liquid','.dstage .win','l'],
+['w8-mercury','Mercury','Button',8,'liquid','#win','l'],
+['w9-silk','Silk','Navigation',9,'solid','.window','l'],
+['w4-elastic','Elastic','Slider',4,'solid','#s-step','w'],
+['w8-truchet','Truchet','Button',8,'solid','.dstage .win, .dstage','l'],
+['w2-seal-card','Seal & Card','Badge',2,'solid','#m-cnt','w'],
+['w9-fluted','Fluted','Navigation',9,'light','.window','l'],
+['w1-lens','Lens & Column','Progress',1,'light','.pair','l'],
+['w3-precision','Precision','Switch',3,'light','#sw-stage','s'],
+['w4-aurora','Aurora','Slider',4,'light','#s-cont, #s-step','w'],
+['w7-thermal','Thermal','Toolbar',7,'energy','.dstage .win, .dstage','l'],
+['w6-hologram','Hologram','Menu',6,'energy','.dstage .win, .dstage','l'],
+['w1-uplink','Uplink & Core','Progress',1,'energy','.pair','l'],
+['w5-telemetry','Telemetry','List',5,'energy','.dstage .win','l'],
+['w2-lock-on','Lock-on & Callout','Badge',2,'energy','section.card','w'],
+['w3-ink','Ink line','Switch',3,'mark','#sw-stage','s'],
+['w3-rally','Rally','Switch',3,'mark','#sw-stage','s'],
+['w2-circled-noted','Circled & Noted','Badge',2,'mark','section.sec','w'],
+['w2-emote-chat','Emote & Chat','Badge',2,'mark','#hop-stage','w']
 ];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ext = 'target="_blank" rel="noopener"';
-const $ = id => document.getElementById(id);
-const ALL = [];
-WEEKS.forEach(w => {
-  w.sets.forEach(s => ALL.push({ ...s, week: w }));
-  $('weeknav').insertAdjacentHTML('beforeend', `<a href="#${w.id}">${w.n} · ${esc(w.title)}</a>`);
-  $('weeks').insertAdjacentHTML('beforeend', `<section class="week" id="${w.id}" aria-labelledby="h-${w.id}">
-    <div class="whead"><span class="wnum">${w.n}</span><h2 id="h-${w.id}">${esc(w.title)}</h2>
-      <a href="${FIG + w.page}" ${ext}>Figma page ↗</a><p class="brief">${esc(w.brief)}</p></div>
-    <div class="grid">${w.sets.map(s => `<article class="set">
-      <button type="button" class="cover" data-open="${s.id}" aria-label="View ${esc(s.name)}"><img src="covers/${s.id}.jpg" alt="" loading="lazy"><span class="go">View prototype</span></button>
-      <div class="meta"><b>${esc(s.name)}</b><span>${esc(s.tone)}</span></div>
-      <p class="note">${esc(s.note)}</p>
-      <div class="links"><button type="button" data-open="${s.id}">Prototype</button><a href="${FIG + s.fig}" ${ext}>Figma ↗</a>${(s.vars || []).slice(1).map(([t, f]) => `<button type="button" data-open="${s.id}" data-file="${f}">${t} version</button>`).join('')}</div>
-    </article>`).join('')}</div></section>`);
-});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
+grid.innerHTML=IT.map(([id,n,c,w,m,sel,sz])=>`<article class="card ${sz==='l'?'':sz}" data-id="${id}" data-m="${m}" data-sel="${esc(sel)}"><div class="vp"><img class="ph" src="covers/${id}.jpg" alt="" loading="lazy"></div><div class="cap"><b>${esc(n)}</b><i>${esc(c)} · W${w}</i></div><a class="open" href="p/${id}.html" target="_blank" rel="noopener" aria-label="Open ${esc(n)} full page">↗</a></article>`).join('');
+tabs.innerHTML=MAT.map(([k,l])=>`<button class="tab" type="button" id="t-${k}" data-k="${k}" aria-pressed="${k==='all'}">${l}<span>${k==='all'?IT.length:IT.filter(x=>x[4]===k).length}</span></button>`).join('');
 
-let cur = -1, opener = null;
-function show(i, file, push = true) {
-  cur = (i + ALL.length) % ALL.length; const s = ALL[cur]; file = file || s.id;
-  $('v-name').textContent = s.name; $('v-meta').textContent = `${s.week.n} · ${s.week.title} · ${s.tone}`;
-  $('v-fig').href = FIG + s.fig;
-  $('v-vars').innerHTML = (s.vars || []).map(([t, f]) => `<button type="button" data-var="${f}" aria-pressed="${f === file}">${t}</button>`).join('');
-  const src = `p/${file}.html`; if ($('v-frame').getAttribute('src') !== src) $('v-frame').src = src;
-  if ($('viewer').hidden) { opener = document.activeElement; $('viewer').hidden = false; document.body.style.overflow = 'hidden'; $('v-back').focus(); }
-  if (push) { try { history.replaceState(null, '', '#' + file); } catch (e) {} }
+const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 0;return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
+const CSS='html{overflow:hidden!important;scrollbar-width:none!important}::-webkit-scrollbar{display:none}body *{visibility:hidden!important}.mx-t,.mx-t *,.mx-f,.mx-f *{visibility:visible!important}';
+
+function fit(card){
+  const fr=card.querySelector('iframe');if(!fr)return;
+  let d;try{d=fr.contentDocument}catch(e){return}
+  if(!d||!d.body)return;
+  let el=null;for(const s of card.dataset.sel.split(',')){el=d.querySelector(s.trim());if(el)break}
+  if(!el)el=d.body;
+  if(!d.getElementById('mx-css')){
+    const st=d.createElement('style');st.id='mx-css';st.textContent=CSS;d.head.appendChild(st);
+    el.classList.add('mx-t');
+    for(const k of d.body.children){const p=getComputedStyle(k).position;if((p==='fixed'||p==='absolute')&&!k.contains(el))k.classList.add('mx-f')}
+    new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(k=>{if(k.nodeType===1&&k.parentElement===d.body)k.classList.add('mx-f')}))).observe(d.body,{childList:true});
+    let bg='',n=el;
+    while(n&&n!==d.documentElement){const c=getComputedStyle(n).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent'&&!(n.classList.contains('pair')&&n===el)){bg=c;break}n=n.parentElement}
+    if(!bg||el.classList.contains('pair'))bg=getComputedStyle(d.body).backgroundColor;
+    if(!bg||bg==='rgba(0, 0, 0, 0)')bg=getComputedStyle(d.documentElement).backgroundColor||'#000';
+    card.style.background=bg;
+    const light=lum(bg)>.6;card.style.setProperty('--capc',light?'#151515':'#f2f2f2');card.style.setProperty('--capb',light?'#ffffff':'#000000');
+  }
+  const pad=18,vp=card.querySelector('.vp'),W=vp.clientWidth,H=vp.clientHeight-34;
+  const r=el.getBoundingClientRect(),win=fr.contentWindow;
+  const top=r.top+win.scrollY,tw=r.width+pad*2,th=r.height+pad*2;
+  const h=Math.max(Math.ceil(th),200);
+  if(parseFloat(fr.style.height)!==h)fr.style.height=h+'px';
+  win.scrollTo(0,Math.max(0,top-pad));
+  const r2=el.getBoundingClientRect();
+  const s=Math.min(W/tw,H/th,1.25);
+  const ox=(W-tw*s)/2-(r2.left-pad)*s,oy=(H-th*s)/2-(r2.top-pad)*s;
+  fr.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${s.toFixed(4)})`;
+  fr.classList.add('on');card.classList.add('live');
 }
-function close() {
-  $('viewer').hidden = true; document.body.style.overflow = ''; $('v-frame').removeAttribute('src');
-  const id = ALL[cur]?.id; cur = -1;
-  try { history.replaceState(null, '', location.pathname + '#' + id.slice(0, 2)); } catch (e) {}
-  (document.querySelector(`.cover[data-open="${id}"]`) || opener)?.focus?.();
+function mount(card){
+  if(card.querySelector('iframe'))return;
+  const fr=document.createElement('iframe');fr.loading='eager';fr.title=card.querySelector('b').textContent;fr.setAttribute('scrolling','no');
+  fr.src='p/'+card.dataset.id+'.html';
+  fr.addEventListener('load',()=>{fit(card);setTimeout(()=>fit(card),400);setTimeout(()=>fit(card),1500)});
+  card.querySelector('.vp').appendChild(fr);
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-open]'); if (b) { show(ALL.findIndex(s => s.id === b.dataset.open), b.dataset.file); return; }
-  const v = e.target.closest('[data-var]'); if (v) show(cur, v.dataset.var);
-});
-$('v-back').onclick = close; $('v-prev').onclick = () => show(cur - 1); $('v-next').onclick = () => show(cur + 1);
-addEventListener('keydown', e => { if ($('viewer').hidden) return; if (e.key === 'Escape') close(); });
-const h = location.hash.slice(1);
-if (h) { const i = ALL.findIndex(s => s.id === h || (s.vars || []).some(v => v[1] === h)); if (i >= 0) show(i, h, false); }
+function unmount(card){const fr=card.querySelector('iframe');if(fr){fr.remove();card.classList.remove('live')}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mount(e.target);else unmount(e.target)}),{rootMargin:'250px 0px'});
+grid.querySelectorAll('.card').forEach(c=>io.observe(c));
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target.closest('.card'))));
+grid.querySelectorAll('.vp').forEach(v=>ro.observe(v));
+
+function show(k){
+  tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+  grid.querySelectorAll('.card').forEach(c=>{c.hidden=!(k==='all'||c.dataset.m===k)});
+  if(location.hash.slice(1)!==k){try{history.replaceState(null,'','#'+k)}catch(e){}}
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.k)});
+const h=location.hash.slice(1);show(MAT.some(m=>m[0]===h)?h:'all');
+}
 </script>
-
 </body>
 </html>
