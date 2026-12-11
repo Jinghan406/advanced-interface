@@ -390,7 +390,7 @@ function initGL(){const c=document.createElement('canvas');c.width=c.height=8;co
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  const U={};['u_txt','u_tsz','u_res','u_dpr','u_t','u_mouse','u_hov','u_hovA','u_sel','u_selV','u_selA','u_press','u_rip','u_col','u_horiz','u_seed','u_cr','u_sk'].forEach(n=>U[n]=gl.getUniformLocation(p,n));
  Object.assign(R,{c,gl,U});return true}
-function render(n,t){const {gl,U,c}=R;const w=n.el.clientWidth,h=n.el.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,1.5),W=Math.ceil(w*d),H=Math.ceil(h*d);
+function render(n,t){const {gl,U,c}=R;const w=n.el.clientWidth,h=n.el.clientHeight;if(!w||!h)return;const d=Math.min((devicePixelRatio||1)*(+(location.hash.match(/hi=([\d.]+)/)||[0,1])[1]),4),W=Math.ceil(w*d),H=Math.ceil(h*d);
  if(c.width<W||c.height<H){c.width=Math.max(c.width,W);c.height=Math.max(c.height,H)}
  if(n.cv.width!==W||n.cv.height!==H){n.cv.width=W;n.cv.height=H}
  if(GLT()){const now=performance.now();if(now<n.dirty+900||n.tw!==W||n.th!==H){rasterText(n,W,H,W/w);n.tw=W;n.th=H}else gl.bindTexture(gl.TEXTURE_2D,n.tex);gl.uniform1i(U.u_txt,0);gl.uniform2f(U.u_tsz,W,H)}
