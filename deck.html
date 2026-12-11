@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jinghan Feng · UI Component System · Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0b0b;--card:#141414;--ink:#f2f2f2;--dim:#8a8a8a;--line:#222}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1480px;margin:0 auto;padding:0 max(2.4vw,16px)}
+header.top{padding:48px max(2.4vw,16px) 40px}.who{font:500 13px 'Inter Tight',Inter,sans-serif;letter-spacing:.1em;color:var(--dim);margin-bottom:18px}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+h1{margin:0 0 18px -.05em;font:800 clamp(56px,10.5vw,170px)/.86 'Inter Tight',Inter,sans-serif;letter-spacing:-.06em}
+.lede{margin:0;color:var(--dim);max-width:52ch;font-size:16px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.weeks{font-size:14px;color:var(--dim);text-decoration:none}
+.weeks:hover{color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--dim)}.nav a:hover{color:var(--ink)}
+.band{--bb:#080808;--bc:#f2f2f2;--bd:#7d7d7d;background:var(--bb);color:var(--bc);padding:70px 0 80px}
+.band.lt{--bb:#e7e5df;--bc:#111;--bd:#6d6a63}
+.bh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.bh h2{margin:0;font:800 clamp(72px,13vw,210px)/.8 'Inter Tight',Inter,sans-serif;letter-spacing:-.055em;margin-left:-.04em}
+.bh .meta{font:400 12px/1.7 'IBM Plex Mono',monospace;color:var(--bd);text-align:right;letter-spacing:.04em;text-transform:uppercase}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:56px;gap:10px}
+.card{position:relative;border-radius:14px;overflow:hidden;background:var(--card);isolation:isolate;grid-column:var(--c);grid-row:var(--r);border:1px solid rgba(128,128,128,.14);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.board{position:relative;width:100%}
+.board>.card,.board>.txt{position:absolute;box-sizing:border-box}
+.txt{border:1px solid rgba(128,128,128,.14);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;font:400 11px/1.2 'IBM Plex Mono',monospace;color:var(--bc);letter-spacing:.04em;text-transform:uppercase;overflow:hidden}
+.txt>span{position:relative;display:flex;align-items:center;flex:1;border-top:1px solid rgba(128,128,128,.18)}
+.txt>span:first-child{border-top:0}
+.txt>span em{font-style:normal;color:var(--bd);width:3.4em;flex:none}
+.txt>span::after{content:'';position:absolute;left:-16px;right:-16px;top:0;bottom:0;background:currentColor;opacity:0;animation:scan calc(var(--n)*.9s) linear infinite;animation-delay:calc(var(--i)*.9s);pointer-events:none}
+@keyframes scan{0%{opacity:0}4%{opacity:.09}20%{opacity:.09}30%,100%{opacity:0}}
+.txt.big{justify-content:flex-end;font:700 40px/.92 'Inter Tight',Inter,sans-serif;text-transform:none;letter-spacing:-.04em;padding:18px 20px}
+.txt.big::before{content:attr(data-n);font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--bd);margin-bottom:auto}
+.txt.big .t{display:block;flex:none;border:0}.txt.big>span::after{display:none}
+.w{display:inline-block;white-space:nowrap}.w>i{display:inline-block;font-style:normal;will-change:transform}
+@media(prefers-reduced-motion:reduce){.txt>span::after{animation:none}}
+@media(max-width:760px){.board{aspect-ratio:auto!important;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-flow:row dense;gap:8px}
+ .board>.card,.board>.txt{position:relative;left:auto!important;top:auto!important;width:auto!important;height:auto!important;grid-column:1/-1;border-radius:12px}
+ .board>.card.l{aspect-ratio:var(--ar)}.board>.card.zd{display:none}
+ .board>.card.sm{grid-column:span 2;aspect-ratio:1}.board>.card.sm.r2{grid-column:span 3;aspect-ratio:1.2}.board>.card.sm.r1{grid-column:1/-1;aspect-ratio:3}
+ .board>.card.md{grid-column:span 3;aspect-ratio:1.4}.board>.card.md.r1{grid-column:1/-1;aspect-ratio:2.2}
+ .board>.card.sm{order:1}.board>.card.md{order:2}.board>.txt{order:3;min-height:120px}.board>.txt.big{order:4;min-height:0;aspect-ratio:2.2}}
+.vp{position:absolute;inset:0;overflow:hidden}
+.vp iframe{position:absolute;left:0;top:0;border:0;width:1280px;height:900px;background:transparent;color-scheme:normal;transform-origin:0 0;opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.vp iframe.on{opacity:1}
+.card.inv .vp iframe{filter:invert(1)}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;filter:grayscale(.2);transition:opacity .35s}
+.card.live .ph{opacity:0}
+.cap{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;gap:8px;align-items:baseline;pointer-events:none;color:var(--capc,#f2f2f2);font:400 10px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;opacity:0;transition:opacity .2s}
+.cap b{font-weight:500}.cap i{font-style:normal;opacity:.6}
+.card:hover .cap{opacity:.85}
+.open{position:absolute;right:8px;top:8px;z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:12px;color:var(--capc,#f2f2f2);background:color-mix(in srgb,var(--capb,#000) 55%,transparent);opacity:0;transition:opacity .2s}
+.card:hover .open,.open:focus-visible{opacity:1}
+
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+.deck{position:fixed;inset:0;overflow:hidden}
+.track{display:flex;height:100%;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.slide.band{flex:none;width:100vw;height:100vh;padding:0;display:grid;place-items:center}
+.stage{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);container-type:size}
+.stage>.card,.stage>.txt,.stage>.qr{position:absolute;box-sizing:border-box}
+.stage .txt{font-size:.78cqw}
+.stage .txt.big::before{font-size:.62cqw}
+.hd{position:absolute;left:3.33%;right:3.33%;top:4.6%;display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}
+.hd small{display:block;font:400 .72cqw 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bd)}
+.hd h3{margin:.5cqw 0 0;font:700 2.5cqw/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.035em}
+.hd .no{font:400 .72cqw 'IBM Plex Mono',monospace;color:var(--bd);letter-spacing:.08em}
+.hero{position:absolute;left:3.33%;top:7%;width:48%}
+.hero h2{margin:0 0 0 -.05em;font:800 calc(var(--hs)*1cqw)/.82 'Inter Tight',Inter,sans-serif;letter-spacing:-.055em}
+.hero p{margin:1.4cqw 0 0;font:400 .8cqw 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--bd)}
+.hero small{display:block;margin-bottom:1.2cqw;font:500 .72cqw 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--bd)}
+.qr{border:1px solid rgba(128,128,128,.14);border-radius:14px;background:#f2f2f2;padding:6%}
+.qr svg{width:100%;height:100%;display:block}
+.ui{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;z-index:10;opacity:0;transition:opacity .3s}
+body:hover .ui{opacity:.9}
+.ui button{border:0;border-radius:99px;background:rgba(40,40,40,.85);color:#ddd;font:500 12px 'IBM Plex Mono',monospace;padding:7px 12px;cursor:pointer}
+.notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(12,12,12,.94);color:#eee;font:400 17px/1.5 Inter,sans-serif;padding:18px 28px 54px;z-index:9;display:none;border-top:1px solid #333}
+.notes.on{display:block}.notes li{margin:4px 0}
+.pv{position:fixed;inset:0;background:#0b0b0b;color:#eee;font-family:Inter,sans-serif;display:grid;grid-template-rows:auto 1fr auto;padding:28px 36px;gap:18px}
+.pv .top{display:flex;justify-content:space-between;align-items:baseline;font:500 14px 'IBM Plex Mono',monospace;color:#888;letter-spacing:.06em;text-transform:uppercase}
+.pv .top b{font:700 64px 'IBM Plex Mono',monospace;color:#eee;letter-spacing:0}
+.pv h1{margin:0 0 14px;font:700 34px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+.pv ul{margin:0;padding-left:1.1em;font:400 26px/1.45 Inter,sans-serif}.pv li{margin:0 0 12px}
+.pv .bot{display:flex;justify-content:space-between;align-items:center;font:400 15px Inter;color:#888}
+.pv button{font:600 18px Inter;background:#222;color:#eee;border:0;border-radius:10px;padding:14px 26px;cursor:pointer;margin-left:8px}
+</style>
+</head>
+<body>
+<main id="grid" class="deck"><div class="track"></div></main>
+<div class="notes" id="notes"></div>
+<div class="ui"><button id="pb">←</button><button id="ct">1 / 1</button><button id="nb">→</button><button id="nt">Notes (N)</button><button id="pr">Presenter (P)</button><button id="fs">Full screen (F)</button></div>
+<script>
+window.SL=[{"theme": "dark", "band": "intro", "label": "Jinghan Feng \u00b7 Advanced Interface Design \u00b7 FA26", "title": "", "hero": {"word": "UI Component<br>System", "meta": "Nine weeks of interactive components, grouped by look", "size": 6.4}, "cells": [{"k": 6, "x": 1000, "y": 176, "w": 418, "h": 414}, {"k": 20, "x": 1438, "y": 176, "w": 418, "h": 414}, {"k": 36, "x": 1000, "y": 610, "w": 418, "h": 414}, {"k": 33, "x": 1438, "y": 610, "w": 418, "h": 414}], "notes": ["Hi, I'm Jinghan. This is my UI Component System \u2014 nine weeks of interactive components.", "On the right: four switches. Same function \u2014 on/off. Four completely different personalities.", "Everything you'll see today is live, not a video. I'll click through it as I talk."]}, {"theme": "dark", "band": "intro", "label": "Approach", "title": "Same function, different tone", "cells": [{"big": "Same function. Different tone.", "plan": "rise", "x": 64, "y": 176, "w": 880, "h": 430, "label": "APPROACH"}, {"list": ["LAVA \u2014 liquid \u00b7 black & white", "SIGNAL \u2014 glow & telemetry", "SILK \u2014 soft \u00b7 warm & quiet", "MARK \u2014 ink \u00b7 paper & pixels"], "x": 64, "y": 626, "w": 880, "h": 398}, {"k": 7, "x": 1000, "y": 176, "w": 418, "h": 414}, {"k": 21, "x": 1438, "y": 176, "w": 418, "h": 414}, {"k": 37, "x": 1000, "y": 610, "w": 418, "h": 414}, {"k": 34, "x": 1438, "y": 610, "w": 418, "h": 414}], "notes": ["Each week was one component type: progress, badges & tooltips, selectors, sliders, lists, menus, toolbars, buttons, navigation.", "Each week we designed for both function \u2014 what it has to do \u2014 and tone \u2014 the personality.", "Instead of showing it week by week, I grouped everything by tone into four looks: Lava, Signal, Silk and Mark.", "Same checkbox on the right, four times \u2014 that's the whole idea in one picture."]}, {"theme": "dark", "band": "lava", "label": "01 / Look", "title": "", "hero": {"word": "LAVA", "meta": "Liquid \u00b7 black & white", "size": 15}, "cells": [{"big": "Everything moves like liquid.", "plan": "rise", "x": 64, "y": 610, "w": 880, "h": 414, "label": "LAVA \u00b7 NOTE"}, {"k": 4, "x": 1000, "y": 176, "w": 418, "h": 848}, {"k": 5, "x": 1438, "y": 176, "w": 418, "h": 848}], "notes": ["Lava is the first look: pure black and white, and every state change behaves like a liquid.", "Progress: an indeterminate blob that keeps merging and splitting, and a determinate version that pours as it fills."]}, {"theme": "dark", "band": "lava", "label": "Lava \u00b7 Week 8", "title": "Button \u2014 Mercury", "cells": [{"k": 3, "x": 64, "y": 176, "w": 1180, "h": 747}, {"k": 6, "x": 1264, "y": 176, "w": 592, "h": 236}, {"k": 7, "x": 1264, "y": 432, "w": 592, "h": 236}, {"k": 8, "x": 1264, "y": 688, "w": 592, "h": 236}], "notes": ["Mercury is a full banking screen I built to put the buttons in context.", "Hover and press 'Confirm transfer' \u2014 the chrome surface reacts like liquid metal.", "On the right: the same liquid language at the smallest scale \u2014 switch, checkbox and radio. The radio selection flows from one option to the next instead of jumping."]}, {"theme": "dark", "band": "lava", "label": "Lava \u00b7 Weeks 6\u20137, 4", "title": "Toolbar, menu & sliders", "cells": [{"k": 0, "x": 64, "y": 176, "w": 886, "h": 544}, {"k": 1, "x": 970, "y": 176, "w": 886, "h": 544}, {"k": 9, "x": 64, "y": 740, "w": 886, "h": 284}, {"k": 10, "x": 970, "y": 740, "w": 886, "h": 284}], "notes": ["Toolbar: switch tools and watch the lava blobs move with you.", "Menu: right-click any frame in the darkroom \u2014 the context menu pours open.", "Sliders: stepped and continuous. Drag them \u2014 the thumb stretches and lags like a drop of liquid."]}, {"theme": "dark", "band": "lava", "label": "Lava \u00b7 Weeks 5, 2", "title": "List, tooltips & badges", "cells": [{"k": 2, "x": 64, "y": 176, "w": 1180, "h": 730}, {"k": 13, "x": 1264, "y": 176, "w": 592, "h": 270}, {"k": 14, "x": 1264, "y": 466, "w": 592, "h": 270}, {"k": 11, "x": 1264, "y": 756, "w": 286, "h": 268}, {"k": 12, "x": 1570, "y": 756, "w": 286, "h": 268}], "notes": ["List: a music library \u2014 rows respond to hover and selection with the same liquid motion.", "Tooltips: a plain one and a rich one with an action. Hover and the card zooms out so you can see the whole thing.", "Badges: a simple dot and one with a count \u2014 the number drips in."]}, {"theme": "dark", "band": "signal", "label": "02 / Look", "title": "", "hero": {"word": "SIGNAL", "meta": "Energy \u00b7 glow & telemetry", "size": 15}, "cells": [{"big": "Glow, scan lines and readouts.", "plan": "signal", "x": 64, "y": 610, "w": 880, "h": 414, "label": "SIGNAL \u00b7 NOTE"}, {"k": 20, "x": 1000, "y": 176, "w": 418, "h": 414}, {"k": 21, "x": 1438, "y": 176, "w": 418, "h": 414}, {"k": 22, "x": 1000, "y": 610, "w": 856, "h": 414}], "notes": ["Signal is the opposite of Lava: hard edges, glow, data. Interfaces that feel like instruments.", "Precision switch, checkbox and radio \u2014 crisp, luminous, very exact feedback."]}, {"theme": "dark", "band": "signal", "label": "Signal \u00b7 Weeks 7, 1, 2", "title": "Toolbar \u2014 Thermal", "cells": [{"k": 25, "x": 64, "y": 176, "w": 1180, "h": 724}, {"k": 28, "x": 1264, "y": 176, "w": 592, "h": 200}, {"k": 29, "x": 1264, "y": 396, "w": 286, "h": 300}, {"k": 30, "x": 1570, "y": 396, "w": 286, "h": 300}, {"k": 31, "x": 1264, "y": 716, "w": 286, "h": 308}, {"k": 32, "x": 1570, "y": 716, "w": 286, "h": 308}], "notes": ["Thermal: a toolbar for an infrared camera tool. Switching tools feels like changing an instrument mode.", "Right side: Uplink and Core progress, a lock-on badge, and callout tooltips \u2014 hover them, they open like HUD readouts."]}, {"theme": "dark", "band": "signal", "label": "Signal \u00b7 Weeks 6, 5, 4", "title": "Menu, list & sliders", "cells": [{"k": 26, "x": 64, "y": 176, "w": 886, "h": 560}, {"k": 27, "x": 970, "y": 176, "w": 886, "h": 560}, {"k": 23, "x": 64, "y": 756, "w": 433, "h": 268}, {"k": 24, "x": 517, "y": 756, "w": 433, "h": 268}, {"k": 17, "x": 970, "y": 756, "w": 433, "h": 268}, {"k": 18, "x": 1423, "y": 756, "w": 433, "h": 268}], "notes": ["Hologram: right-click the street \u2014 a holographic context menu in a neon city.", "Telemetry: a mission console list, dense but readable.", "Sliders: Aurora draws a live waveform; Elastic stretches as you drag between steps."]}, {"theme": "lt", "band": "silk", "label": "03 / Look", "title": "", "hero": {"word": "SILK", "meta": "Soft \u00b7 warm & quiet", "size": 15}, "cells": [{"big": "Calm surfaces, slow motion, nothing loud.", "plan": "silk", "x": 64, "y": 610, "w": 1792, "h": 414, "label": "SILK \u00b7 NOTE"}], "notes": ["Silk is about calm: soft light, slow motion, nothing that shouts.", "This is the look I'd use for products about rest or the home."]}, {"theme": "lt", "band": "silk", "label": "Silk \u00b7 Week 9", "title": "Navigation \u2014 Silk", "cells": [{"k": 15, "x": 64, "y": 176, "w": 1296, "h": 848}, {"k": 47, "x": 1380, "y": 176, "w": 476, "h": 848}], "notes": ["Silk is a sleep app. The navigation sits on a moving silk surface.", "On the right is a close-up of the same navigation \u2014 click between items and watch the highlight glide."]}, {"theme": "lt", "band": "silk", "label": "Silk \u00b7 Week 9", "title": "Navigation \u2014 Fluted", "cells": [{"k": 48, "x": 64, "y": 176, "w": 476, "h": 848}, {"k": 19, "x": 560, "y": 176, "w": 1296, "h": 848}], "notes": ["Fluted: an interior design studio. The sidebar is fluted glass.", "Close-up on the left \u2014 the selection blurs through the glass ribs as it moves."]}, {"theme": "lt", "band": "mark", "label": "04 / Look", "title": "", "hero": {"word": "MARK", "meta": "Hand \u00b7 ink, paper & pixels", "size": 15}, "cells": [{"big": "Drawn, circled, noted.", "plan": "mark", "x": 64, "y": 610, "w": 880, "h": 414, "label": "MARK \u00b7 NOTE"}, {"k": 36, "x": 1000, "y": 176, "w": 272, "h": 414}, {"k": 37, "x": 1292, "y": 176, "w": 272, "h": 414}, {"k": 38, "x": 1584, "y": 176, "w": 272, "h": 414}, {"k": 33, "x": 1000, "y": 610, "w": 272, "h": 414}, {"k": 34, "x": 1292, "y": 610, "w": 272, "h": 414}, {"k": 35, "x": 1584, "y": 610, "w": 272, "h": 414}], "notes": ["Mark is everything hand-made: ink lines, paper, stickers, pixels.", "Top row: Rally \u2014 bold and sporty. Bottom row: Ink line \u2014 drawn by hand. Same three components, two hands."]}, {"theme": "lt", "band": "mark", "label": "Mark \u00b7 Weeks 8, 2", "title": "Button \u2014 Truchet & badges", "cells": [{"k": 16, "x": 64, "y": 176, "w": 1180, "h": 747}, {"k": 39, "x": 1264, "y": 176, "w": 286, "h": 364}, {"k": 40, "x": 1570, "y": 176, "w": 286, "h": 364}, {"k": 43, "x": 1264, "y": 560, "w": 286, "h": 364}, {"k": 44, "x": 1570, "y": 560, "w": 286, "h": 364}], "notes": ["Truchet: a pattern generator. The buttons share the bold, inked tile style.", "Badges: Circled marks them like a pen on paper; Emote uses pixel speech bubbles."]}, {"theme": "lt", "band": "mark", "label": "Mark \u00b7 Week 2", "title": "Tooltips \u2014 Noted & Chat", "cells": [{"k": 41, "x": 64, "y": 176, "w": 886, "h": 414}, {"k": 42, "x": 970, "y": 176, "w": 886, "h": 414}, {"k": 45, "x": 64, "y": 610, "w": 886, "h": 414}, {"k": 46, "x": 970, "y": 610, "w": 886, "h": 414}], "notes": ["Tooltips as notes: a highlighter scribble and a sticky note.", "And Chat: pixel-game dialogue boxes. Hover each one."]}, {"theme": "dark", "band": "end", "label": "Thank you", "title": "", "hero": {"word": "Thank you", "meta": "jinghan406.github.io/advanced-interface", "size": 11}, "cells": [{"list": ["Tone changes motion, not just colour", "Same function, four personalities", "Everything is live \u2014 try it yourself"], "x": 64, "y": 610, "w": 1150, "h": 414}, {"qr": 1, "x": 1442, "y": 610, "w": 414, "h": 414}], "notes": ["What I learned: tone isn't a skin on top of function \u2014 it changes the motion, the timing of feedback, even how you interact.", "The site is live \u2014 scan the code and play with everything yourself. Thank you!"]}];
+if(location.hash.startsWith('#presenter')){window.__presenter=1;
+ document.addEventListener('DOMContentLoaded',()=>{
+  const ch=new BroadcastChannel('deck'),t0=Date.now();let i=0;
+  document.body.innerHTML='<div class="pv"><div class="top"><span id="lb"></span><span>elapsed <b id="tm">0:00</b></span></div><div><h1 id="ti"></h1><ul id="ns"></ul></div><div class="bot"><span id="nx"></span><span><button id="p">← Prev</button><button id="n">Next →</button></span></div></div>';
+  const T=s=>(s.title||s.hero&&s.hero.word.replace(/<br>/g,' ')||'');
+  const draw=()=>{const s=SL[i];lb.textContent=(i+1)+' / '+SL.length+'  ·  '+s.label;ti.textContent=T(s);ns.innerHTML=s.notes.map(n=>'<li>'+n+'</li>').join('');nx.textContent=i<SL.length-1?'Next: '+T(SL[i+1]):'Last slide'};
+  ch.onmessage=e=>{if(typeof e.data.i==='number'){i=e.data.i;draw()}};
+  const go=d=>{i=Math.max(0,Math.min(SL.length-1,i+d));draw();ch.postMessage({go:i})};
+  p.onclick=()=>go(-1);n.onclick=()=>go(1);
+  addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();go(-1)}});
+  setInterval(()=>{const s=(Date.now()-t0)/1000|0;tm.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},500);
+  draw();ch.postMessage({hello:1});
+ });}
+</script>
+<script>
+if(!window.__presenter){
+const MAT=[['all','All'],['liquid','Liquid'],['solid','Solid'],['light','Light'],['energy','Energy'],['mark','Mark']];
+// id, name, component, week, material, selector, size (l = large, w = wide strip, s = small)
+// each entry: page id, name, component, week, material, size, options
+// size: l = full interface (full width), p = progress, w = slider, t = tooltip, s = small piece
+// options: t = target selector, i = index of match, fit = what to frame, hide = labels to drop,
+//          bare = strip the target's own backdrop, pad = space around, crop = [x0,y0,x1,y1] of fit
+const W3={bare:1,rect:1,fit:'.ctl,.ring',hide:'.state,.tag,.cap,.n,.mx-t div>span>span:last-child:not(:first-child)'};
+const sel3=(i)=>Object.assign({t:'.stage',i},W3);
+const IT=[
+['w7-lava','Toolbar','Lamp',7,'liquid','l',{t:'.dstage .win, .dstage'}],
+['w6-lava','Menu','',6,'liquid','l',{t:'#win'}],
+['w5-lava','List','',5,'liquid','l',{t:'.dstage .win'}],
+['w8-mercury','Mercury','Button',8,'liquid','l',{t:'#win'}],
+['w1-cluster','Progress','Indeterminate',1,'liquid','p',{t:'.stage',i:0,bare:1,fit:'svg',pad:30,hide:'.word,.hint,.index'}],
+['w1-cluster','Progress','Determinate',1,'liquid','p',{t:'.stage',i:1,bare:1,fit:'.morph',pad:30,hide:'.word,.hint,.index'}],
+['w3-lava','Switch','',3,'liquid','s',Object.assign(sel3(0),{inv:1})],
+['w3-lava','Checkbox','',3,'liquid','s',Object.assign(sel3(1),{inv:1})],
+['w3-lava','Radio','',3,'liquid','s',Object.assign(sel3(2),{inv:1})],
+['w4-lava','Slider','Stepped',4,'liquid','w',{t:'.stage',i:0,bare:1,hide:'.state',fit:'canvas',crop:[.04,.42,.96,.78]}],
+['w4-lava','Slider','Continuous',4,'liquid','w',{t:'.stage',i:1,bare:1,hide:'.state',fit:'canvas',crop:[.04,.42,.96,.78]}],
+['w2-bud-drip','Badge','Dot',2,'liquid','s',{t:'.inst',i:0,hide:'.cap',fit:'.body',pad:30}],
+['w2-bud-drip','Badge','Count',2,'liquid','s',{t:'.inst',i:1,hide:'.cap',fit:'.body',pad:30}],
+['w2-bud-drip','Tooltip','Plain',2,'liquid','t',{t:'.inst',i:4,hide:'.cap',fit:'.body',pad:40,tip:[38, 37, 33, 48]}],
+['w2-bud-drip','Tooltip','Rich',2,'liquid','t',{t:'.inst',i:5,hide:'.cap',fit:'.body',pad:40,tip:[131, 98, 33, 98]}],
+['w9-silk','Silk','Navigation',9,'solid','l',{t:'.window'}],
+['w8-truchet','Truchet','Button',8,'solid','l',{t:'.dstage .win, .dstage'}],
+['w4-elastic','Elastic','Slider · Stepped',4,'solid','w',{t:'.stage',i:0,pad:24,keepbg:1,hide:'.state',cy:.419}],
+['w4-elastic','Elastic','Slider · Continuous',4,'solid','w',{t:'.stage',i:1,pad:24,keepbg:1,hide:'.state',cy:.419}],
+['w9-fluted','Fluted','Navigation',9,'light','l',{t:'.window'}],
+['w3-precision','Precision','Switch',3,'light','s',sel3(0)],
+['w3-precision','Precision','Checkbox',3,'light','s',sel3(1)],
+['w3-precision','Precision','Radio',3,'light','s',sel3(2)],
+['w4-aurora','Aurora','Slider · Stepped',4,'light','w',{t:'.stage',i:0,bare:1,hide:'.state',fit:'canvas',crop:[.04,.3,.96,.72]}],
+['w4-aurora','Aurora','Slider · Continuous',4,'light','w',{t:'.stage',i:1,bare:1,hide:'.state',fit:'canvas',crop:[.04,.3,.96,.72]}],
+['w7-thermal','Thermal','Toolbar',7,'energy','l',{t:'.dstage .win, .dstage'}],
+['w6-hologram','Hologram','Menu',6,'energy','l',{t:'.dstage .win, .dstage'}],
+['w5-telemetry','Telemetry','List',5,'energy','l',{t:'.dstage .win'}],
+['w1-uplink','Uplink','Progress',1,'energy','p',{t:'.stage',i:0,bare:1,fit:'.barhold',pad:30,hide:'.cy-top,.cy-bot,.cy-word,.cy-label,.cy-read'}],
+['w1-uplink','Core','Progress',1,'energy','p',{t:'.stage',i:1,bare:1,fit:'.cy-core',pad:30,hide:'.cy-top,.cy-bot,.cy-word,.cy-label,.cy-read'}],
+['w2-lock-on','Lock-on','Badge',2,'energy','s',{t:'.nw',i:0,pad:24}],
+['w2-lock-on','Callout','Tooltip · Plain',2,'energy','t',{t:'.nw',i:6,pad:40,tip:[34, 237, 0, 0]}],
+['w2-lock-on','Callout','Tooltip · Rich',2,'energy','t',{t:'.nw',i:9,pad:40,tip:[213, 342, 0, 0]}],
+['w3-ink','Ink line','Switch',3,'mark','s',sel3(0)],
+['w3-ink','Ink line','Checkbox',3,'mark','s',sel3(1)],
+['w3-ink','Ink line','Radio',3,'mark','s',sel3(2)],
+['w3-rally','Rally','Switch',3,'mark','s',sel3(0)],
+['w3-rally','Rally','Checkbox',3,'mark','s',sel3(1)],
+['w3-rally','Rally','Radio',3,'mark','s',sel3(2)],
+['w2-circled-noted','Circled','Badge · Dot',2,'mark','s',{t:'.an',i:0,pad:24}],
+['w2-circled-noted','Circled','Badge · Count',2,'mark','s',{t:'.an',i:3,pad:24}],
+['w2-circled-noted','Noted','Tooltip · Plain',2,'mark','t',{t:'.an',i:6,pad:40,tip:[65, 181, 0, 0]}],
+['w2-circled-noted','Noted','Tooltip · Rich',2,'mark','t',{t:'.an',i:9,pad:40,tip:[230, 97, 0, 90]}],
+['w2-emote-chat','Emote','Badge · Dot',2,'mark','s',{t:'#hop-stage .inst',i:0,hide:'.lbl',pad:16,bgsel:'.inner'}],
+['w2-emote-chat','Emote','Badge · Count',2,'mark','s',{t:'#hop-stage .inst',i:1,hide:'.lbl',pad:16,bgsel:'.inner'}],
+['w2-emote-chat','Chat','Tooltip · Plain',2,'mark','t',{t:'#note-stage .inst',i:0,bgsel:'.inner',hide:'.lbl',keep:'.hov',pad:30,tip:[0, 176, 77, 0]}],
+['w2-emote-chat','Chat','Tooltip · Rich',2,'mark','t',{t:'#note-stage .inst',i:1,bgsel:'.inner',hide:'.lbl',pad:30,tip:[116, 136, 0, 136]}],
+['w9-silk','Silk','Navigation · Detail',9,'solid','z',{t:'.window > div:first-child',cover:1,top:1,hi:2.5}],
+['w9-fluted','Fluted','Navigation · Detail',9,'solid','z',{t:'.window > div:first-child',cover:1,top:1,hi:2.5}]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid');
+// bands: grouped by look. each cell: [item index, 'col', 'row', extra class] or ['txt', 'col','row', html, class]
+const BANDS=[{"id":"lava","name":"LAVA","meta":"Liquid \u00b7 black & white","lt":0,"ar":0.738,"cells":[{"k":3,"p":[0.0,0.0,66.397,30.987,1.581]},{"k":6,"p":[67.279,0.0,15.956,9.877,1.192]},{"k":7,"p":[67.279,10.528,15.956,9.877,1.192]},{"k":8,"p":[67.279,21.11,15.956,9.877,1.192]},{"k":4,"p":[84.044,0.0,15.956,15.195,0.775]},{"k":5,"p":[84.044,15.846,15.956,15.195,0.775]},{"k":9,"p":[0.0,31.638,24.338,13.567,1.324]},{"k":10,"p":[25.221,31.638,24.338,13.567,1.324]},{"k":13,"p":[50.441,31.638,24.338,13.567,1.324]},{"k":14,"p":[75.662,31.638,24.338,13.567,1.324]},{"k":0,"p":[0.0,45.856,49.559,22.847,1.601]},{"k":1,"p":[50.441,45.856,49.559,22.847,1.601]},{"k":11,"p":[0.0,69.408,15.956,13.024,0.904]},{"k":12,"p":[16.838,69.408,15.956,13.024,0.904]},{"list":["Mercury Button","Toolbar","Menu","List","Switch \u00b7 Checkbox \u00b7 Radio","Slider","Progress","Badge \u00b7 Tooltip"],"p":[0.0,83.083,32.721,16.931,1.426]},{"k":2,"p":[33.603,69.408,66.397,30.607,1.601]}]},{"id":"signal","name":"SIGNAL","meta":"Energy \u00b7 glow & telemetry","lt":0,"ar":0.9238,"cells":[{"k":28,"p":[0.0,0.0,32.721,12.226,2.472]},{"k":29,"p":[0.0,13.042,15.956,12.226,1.206]},{"k":30,"p":[16.838,13.042,15.956,12.226,1.206]},{"k":31,"p":[0.0,26.083,15.956,12.226,1.206]},{"k":32,"p":[16.838,26.083,15.956,12.226,1.206]},{"k":25,"p":[33.603,0.0,66.397,38.31,1.601]},{"k":26,"p":[0.0,39.125,49.559,29.343,1.56]},{"k":27,"p":[50.441,39.125,49.559,29.343,1.56]},{"k":20,"p":[0.0,69.283,15.956,14.264,1.033]},{"k":21,"p":[16.838,69.283,15.956,14.264,1.033]},{"k":22,"p":[33.603,69.283,15.956,14.264,1.033]},{"k":23,"p":[50.441,69.283,24.338,14.264,1.576]},{"k":24,"p":[75.662,69.283,24.338,14.264,1.576]},{"k":17,"p":[0.0,84.363,32.721,15.623,1.935]},{"k":18,"p":[33.603,84.363,32.721,15.623,1.935]},{"big":"Glow, scan lines and readouts.","p":[67.279,84.363,32.721,15.623,1.935]}]},{"id":"silk","name":"SILK","meta":"Soft \u00b7 warm & quiet","lt":1,"ar":0.9786,"cells":[{"k":15,"p":[0.0,0.0,66.397,42.452,1.531]},{"k":47,"p":[67.279,0.0,32.721,42.452,0.754]},{"k":48,"p":[0.0,43.316,32.721,43.604,0.734]},{"k":19,"p":[33.603,43.316,66.397,43.604,1.49]},{"big":"Calm surfaces, slow motion, nothing loud.","p":[0.0,87.783,100.0,12.232,8.0]}]},{"id":"mark","name":"MARK","meta":"Hand \u00b7 ink, paper & pixels","lt":1,"ar":1.3011,"cells":[{"k":36,"p":[0.0,0.0,10.294,18.655,0.718]},{"k":37,"p":[11.176,0.0,10.294,18.655,0.718]},{"k":38,"p":[22.426,0.0,10.294,18.655,0.718]},{"k":33,"p":[0.0,19.803,10.294,18.655,0.718]},{"k":34,"p":[11.176,19.803,10.294,18.655,0.718]},{"k":35,"p":[22.426,19.803,10.294,18.655,0.718]},{"list":["Rally","Ink line","Truchet","Circled \u00b7 Noted","Emote \u00b7 Chat"],"p":[0.0,39.701,32.721,14.924,2.853]},{"k":16,"p":[33.603,0.0,66.397,54.625,1.581]},{"k":39,"p":[0.0,55.773,15.956,19.133,1.085]},{"k":40,"p":[16.838,55.773,15.956,19.133,1.085]},{"k":41,"p":[33.603,55.773,15.956,19.133,1.085]},{"k":42,"p":[50.441,55.773,15.956,19.133,1.085]},{"k":43,"p":[67.279,55.773,15.956,19.133,1.085]},{"k":44,"p":[84.044,55.773,15.956,19.133,1.085]},{"k":45,"p":[0.0,76.054,24.338,23.916,1.324]},{"k":46,"p":[25.221,76.054,24.338,23.916,1.324]},{"big":"Drawn, circled, noted.","p":[50.441,76.054,49.559,23.916,2.696]}]}];
+const cardH=(k,c,r,cls)=>{const [id,n,cp,w,m,sz]=IT[k];return `<article class="card ${sz} ${cls||''}" style="${c&&c.includes(':')?c:`--c:${c};--r:${r}`}" data-k="${k}" data-id="${id}" data-m="${m}"><div class="vp">${sz==='l'?`<img class="ph" src="covers/${id}.jpg" alt="" loading="lazy">`:''}</div><div class="cap"><b>${esc(n)}</b><i>${cp?esc(cp)+' · ':''}W${w}</i></div><a class="open" href="p/${id}.html" target="_blank" rel="noopener" aria-label="Open ${esc(n)} full page">↗</a></article>`};
+const pos=(p,small)=>`left:${p[0]}%;top:${p[1]}%;width:${p[2]}%;height:${p[3]}%;--ar:${p[4]};--sp:${small?1:2}`;
+const words=t=>t.split(' ').map(w=>`<span class="w">${[...w].map(ch=>`<i>${esc(ch)}</i>`).join('')}</span>`).join(' ');
+const P=(c)=>`left:${(c.x/19.2).toFixed(3)}%;top:${(c.y/10.8).toFixed(3)}%;width:${(c.w/19.2).toFixed(3)}%;height:${(c.h/10.8).toFixed(3)}%`;
+const track=grid.querySelector('.track');
+track.innerHTML=SL.map((s,si)=>`<section class="slide band${s.theme==='lt'?' lt':''}" data-band="${s.band}"><div class="stage">${
+  s.hero?`<div class="hero" style="--hs:${s.hero.size}"><small>${esc(s.label)}</small><h2>${s.hero.word}</h2><p>${esc(s.hero.meta)}</p></div>`:`<div class="hd"><div><small>${esc(s.label)}</small><h3>${esc(s.title)}</h3></div><div class="no">${String(si+1).padStart(2,'0')} / ${String(SL.length).padStart(2,'0')}</div></div>`}${
+  s.cells.map(c=>{
+    if(c.qr)return `<div class="qr" style="${P(c)}"><svg viewBox="0 0 33 33" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" class="segno"><path class="qrline" stroke="#111" d="M0 0.5h7m1 0h2m6 0h1m2 0h3m1 0h1m2 0h7m-33 1h1m5 0h1m1 0h4m2 0h1m1 0h2m5 0h1m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h3m2 0h2m6 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m6 0h2m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m3 0h3m5 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m2 0h2m1 0h2m1 0h1m3 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m2 0h3m1 0h1m2 0h1m1 0h1m-25 1h1m1 0h2m1 0h3m1 0h4m1 0h5m2 0h1m4 0h1m2 0h1m1 0h2m-33 1h2m2 0h1m3 0h1m2 0h1m1 0h1m3 0h5m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h7m2 0h2m2 0h1m1 0h1m2 0h1m1 0h2m2 0h3m1 0h2m-33 1h3m1 0h1m3 0h1m1 0h2m3 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m-28 1h6m6 0h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h3m-30 1h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h1m5 0h2m2 0h1m2 0h1m2 0h2m-32 1h3m2 0h2m1 0h2m2 0h1m1 0h1m4 0h3m4 0h3m1 0h1m-30 1h1m2 0h1m2 0h4m2 0h1m1 0h1m2 0h1m2 0h1m1 0h4m1 0h3m-31 1h5m1 0h1m1 0h1m9 0h1m1 0h2m1 0h1m1 0h2m1 0h3m-31 1h1m1 0h3m3 0h1m1 0h2m1 0h3m2 0h1m1 0h1m2 0h4m1 0h2m1 0h2m-31 1h5m1 0h4m1 0h4m1 0h1m2 0h2m1 0h5m1 0h2m-32 1h3m1 0h1m2 0h1m1 0h1m1 0h4m2 0h3m2 0h1m1 0h1m3 0h1m-29 1h4m2 0h3m3 0h5m4 0h4m4 0h2m-31 1h1m1 0h1m2 0h1m2 0h4m3 0h2m3 0h2m1 0h1m1 0h3m2 0h1m1 0h1m-31 1h1m1 0h1m1 0h10m1 0h4m1 0h3m5 0h3m-32 1h2m1 0h1m2 0h2m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h6m1 0h1m-32 1h1m4 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m4 0h5m-21 1h2m3 0h1m1 0h2m2 0h6m3 0h2m1 0h1m-32 1h7m1 0h2m1 0h1m4 0h4m1 0h1m1 0h2m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h4m2 0h1m1 0h9m3 0h3m-31 1h1m1 0h3m1 0h1m4 0h1m1 0h6m1 0h1m2 0h6m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m2 0h1m2 0h2m3 0h1m1 0h1m2 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h5m2 0h1m4 0h2m1 0h2m-31 1h1m5 0h1m2 0h5m3 0h1m2 0h1m2 0h6m3 0h1m-33 1h7m1 0h1m1 0h3m3 0h2m1 0h5m1 0h1m2 0h1m1 0h1"/></svg>
+</div>`;
+    if(c.list)return `<div class="txt" style="${P(c)};--n:${c.list.length}">${c.list.map((r,i)=>`<span style="--i:${i}"><em>${String(i+1).padStart(2,'0')}</em>${esc(r)}</span>`).join('')}</div>`;
+    if(c.big)return `<div class="txt big" data-plan="${c.plan}" data-n="${esc(c.label||'Note')}" style="${P(c)}"><span class="t">${words(c.big)}</span></div>`;
+    return cardH(c.k,P(c),'','')}).join('')}</div></section>`).join('');
+function fitTxt(){grid.querySelectorAll('.txt.big').forEach(t=>{const x=t.querySelector('.t');if(!t.offsetWidth)return;
+  const cs=getComputedStyle(t),W=t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-44;
+  let lo=12,hi=160;while(hi-lo>1){const m=(lo+hi)>>1;t.style.fontSize=m+'px';(x.scrollWidth<=W+1&&x.offsetHeight<=H)?lo=m:hi=m}t.style.fontSize=lo+'px'})}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fitTxt);addEventListener('resize',fitTxt);
+const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 0;return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
+const clear=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
+const CSS=':root,html,body{color-scheme:normal!important}html{overflow:hidden!important;scrollbar-width:none!important;background:transparent!important}::-webkit-scrollbar{display:none}'+
+ '.mx-h{visibility:hidden!important}.mx-a{background:transparent!important;border-color:transparent!important;box-shadow:none!important;outline:0!important;backdrop-filter:none!important}.mx-a::before,.mx-a::after{opacity:0!important}';
+
+function prep(card,d,o,big){
+  let el=null;
+  for(const s of o.t.split(',')){const all=d.querySelectorAll(s.trim());el=all[o.i||0];if(el)break}
+  if(!el)return null;
+  // flat card colour: the first solid backdrop behind the component
+  let bg='',n=o.bgsel?(el.closest(o.bgsel)||el):o.bare?el.parentElement:el;
+  if(big&&el.classList.contains('pair'))n=d.body;
+  while(n&&n!==d.documentElement){const c=getComputedStyle(n).backgroundColor;if(!clear(c)){bg=c;break}n=n.parentElement}
+  if(!bg)bg=getComputedStyle(d.body).backgroundColor;
+  if(clear(bg))bg=getComputedStyle(d.documentElement).backgroundColor;
+  if(clear(bg))bg='#141414';
+  if(o.inv)card.classList.add('inv');let light=lum(bg)>.5;if(card.classList.contains('inv'))light=!light;const lt=!!card.closest('.band.lt');card.style.background=o.keepbg?bg:light?(lt?'#f6f5f1':'#ecebe8'):(lt?'#121212':'#101010');card.style.setProperty('--capc',light?'#151515':'#f2f2f2');card.style.setProperty('--capb',light?'#ffffff':'#000000');
+  // hide everything that is not the component or on its path
+  el.classList.add('mx-t');if(o.bare)el.classList.add('mx-a');
+  let c=el;
+  while(c&&c!==d.body){
+    const p=c.parentElement;if(!p)break;
+    for(const k of p.children){if(k===c||k.tagName==='SCRIPT'||k.tagName==='STYLE')continue;
+      if(big&&p===d.body){const ps=getComputedStyle(k).position;if(ps==='fixed'||ps==='absolute')continue}
+      if(p===d.body&&(k.getAttribute('role')==='tooltip'||(o.keep&&k.matches(o.keep))))continue;
+      k.classList.add('mx-h')}
+    p.classList.add('mx-a');c=p;
+  }
+  const st=d.createElement('style');st.id='mx-css';
+  st.textContent=CSS+((big||o.cover)?'.mx-t,.mx-a{border-radius:0!important;box-shadow:none!important}.mx-t{border-color:transparent!important}':'')+(o.hide?o.hide.split(',').map(x=>(x.includes('.mx-t')?x:'.mx-t '+x.trim())).join(',')+'{visibility:hidden!important}':'');
+  d.head.appendChild(st);
+  return el;
+}
+function vis(root,big){
+  if(big)return root.getBoundingClientRect();
+  const v=root.ownerDocument.defaultView;let L=1e9,T=1e9,R=-1e9,B=-1e9;
+  const els=[root,...root.querySelectorAll('*')].slice(0,600);
+  for(const e of els){if(e.tagName==='STYLE'||e.tagName==='SCRIPT')continue;
+    const cs=v.getComputedStyle(e);if(cs.visibility!=='visible'||cs.display==='none'||+cs.opacity===0)continue;
+    if(e.children.length&&!(e.tagName==='svg'||e.tagName==='CANVAS'||e.tagName==='BUTTON'||e.tagName==='INPUT')){
+      // containers count only when they paint something themselves
+      const paint=(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&!e.classList.contains('mx-a'))||cs.backgroundImage!=='none'||parseFloat(cs.borderTopWidth)>0||cs.boxShadow!=='none';
+      if(!paint)continue}
+    if(e.closest&&e.closest('svg')&&e.tagName!=='svg')continue;
+    const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue;
+    L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)}
+  if(L>R)return root.getBoundingClientRect();
+  return {left:L,top:T,width:R-L,height:B-T};
+}
+function box(el,o,big){
+  if(!o.fit)return vis(el,big);
+  let L=1e9,T=1e9,R=-1e9,B=-1e9;
+  for(const f of el.querySelectorAll(o.fit)){const r=(o.crop||o.rect)?f.getBoundingClientRect():vis(f,big);if(r.width<4||r.height<4)continue;L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.left+r.width);B=Math.max(B,r.top+r.height)}
+  if(L>R)return vis(el,big);
+  if(o.crop){const w=R-L,h=B-T,[a,b,c2,e]=o.crop;return {left:L+w*a,top:T+h*b,width:w*(c2-a),height:h*(e-b)}}
+  return {left:L,top:T,width:R-L,height:B-T};
+}
+function fit(card){
+  const fr=card.querySelector('iframe');if(!fr)return;
+  let d;try{d=fr.contentDocument}catch(e){return}
+  if(!d||!d.body)return;
+  const o=IT[card.dataset.k][6],big=card.classList.contains('l')||card.classList.contains('z');
+  if(!card._el||!card._el.isConnected||card._el.ownerDocument!==d){card._el=prep(card,d,o,big);if(!card._el)return}
+  const el=card._el,win=fr.contentWindow;
+  const cov=big||o.cover;
+  const P=cov?0:(o.pad===undefined?28:o.pad);let [pt,pr,pb,pl]=Array.isArray(P)?P:[P,P,P,P];
+  if(o.tip&&card._hov){const v=Math.max(o.tip[0],o.tip[2])+30,h=Math.max(o.tip[1],o.tip[3])+30;pt=Math.max(pt,v);pb=Math.max(pb,v);pr=Math.max(pr,h);pl=Math.max(pl,h)}
+  const vp=card.querySelector('.vp'),W=vp.clientWidth,H=vp.clientHeight;
+  let r=box(el,o,big);
+  win.scrollTo(0,Math.max(0,r.top+win.scrollY-pt-40));
+  r=box(el,o,big);
+  if(o.cy!==undefined){const ly=r.top+r.height*o.cy,hh=Math.max(ly-r.top,r.top+r.height-ly);r={left:r.left,width:r.width,top:ly-hh,height:2*hh}}
+  const tw=r.width+pl+pr,th=r.height+pt+pb;
+  const s=cov?Math.max(W/tw,H/th)*1.025:Math.min(W/tw,H/th,1.4);
+  const ox=(W-tw*s)/2-(r.left-pl)*s,oy=(o.top?0:(H-th*s)/2)-(r.top-pt)*s;
+  fr.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${s.toFixed(4)})`;
+  fr.classList.add('on');card.classList.add('live');
+}
+function mount(card){
+  if(card.querySelector('iframe'))return;
+  const fr=document.createElement('iframe');fr.loading='eager';fr.title=card.querySelector('b').textContent;fr.setAttribute('scrolling','no');
+  {const o=IT[card.dataset.k][6];fr.src='p/'+card.dataset.id+'.html'+(o.hi?'#hi='+o.hi:'');}
+  fr.addEventListener('load',()=>{try{fr.contentWindow.addEventListener('keydown',e=>{const k=e.key;if(['PageDown','PageUp','ArrowRight','ArrowLeft'].includes(k)&&!(e.target.closest&&e.target.closest('input,textarea,[role=slider]'))){e.preventDefault();window.__go&&window.__go(k==='PageDown'||k==='ArrowRight'?1:-1)}})}catch(_){}fit(card);setTimeout(()=>fit(card),400);setTimeout(()=>fit(card),1500)});
+  card.querySelector('.vp').appendChild(fr);
+}
+function unmount(card){const fr=card.querySelector('iframe');if(fr){fr.remove();card._el=null;card.classList.remove('live')}}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mount(e.target);else unmount(e.target)}),{rootMargin:'0px 100% 0px 100%'});
+grid.querySelectorAll('.card').forEach(c=>io.observe(c));
+grid.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&!c._hov&&IT[c.dataset.k][6].tip){c._hov=1;fit(c)}});
+grid.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&c._hov&&!c.contains(e.relatedTarget)){c._hov=0;fit(c)}});
+document.querySelectorAll('.board').forEach(b=>{const sm=[...b.querySelectorAll('.card.sm')],md=[...b.querySelectorAll('.card.md')];
+  if(sm.length%3===1)sm[sm.length-1].classList.add('r1');if(sm.length%3===2)sm.slice(-2).forEach(c=>c.classList.add('r2'));
+  if(md.length%2)md[md.length-1].classList.add('r1')});
+window.__mx={cardH,io};
+// looping type motion: each note cycles through rise / collide / scatter / scramble / impact
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const R=(a,b)=>a+Math.random()*(b-a),G='▚▞▙▟░▒#/\\<>*+=01';
+const FX={
+ calm:(L,dir)=>L.map((l,i)=>l.animate(dir?[{opacity:0,filter:'blur(8px)',transform:'translateY(.12em)'},{opacity:1,filter:'blur(0)',transform:'none'}]:[{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(6px)'}],{duration:dir?1400:900,delay:dir?i*28:i*10,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'})),
+ rise:(L,dir)=>L.map((l,i)=>l.animate(dir?[{transform:'translateY(110%)',opacity:0},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:'translateY(-110%)',opacity:0}],{duration:dir?520:300,delay:i*18,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})),
+ collide:(L,dir)=>{const m=(L.length-1)/2;return L.map((l,i)=>{const s=i<m?-1:1,d=Math.abs(i-m);return l.animate(dir?[{transform:`translateX(${s*R(260,420)}px) rotate(${s*R(10,40)}deg)`,opacity:0},{transform:'translateX(0) scale(1.18,.82)',opacity:1,offset:.72},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:`translate(${s*R(40,140)}px,${R(-90,90)}px) rotate(${R(-120,120)}deg) scale(.6)`,opacity:0}],{duration:dir?560:380,delay:dir?d*10:0,easing:dir?'cubic-bezier(.5,0,.2,1)':'cubic-bezier(.3,0,.8,.4)',fill:'both'})})},
+ scatter:(L,dir)=>L.map((l,i)=>{const f=`translate(${R(-180,180)}px,${R(-140,140)}px) rotate(${R(-180,180)}deg) scale(${R(.3,1.6)})`;return l.animate(dir?[{transform:f,opacity:0},{transform:'none',opacity:1}]:[{transform:'none',opacity:1},{transform:f,opacity:0}],{duration:dir?R(500,800):R(260,420),delay:dir?R(0,160):R(0,80),easing:'cubic-bezier(.2,.9,.25,1.15)',fill:'both'})}),
+ impact:(L,dir)=>L.map((l,i)=>l.animate(dir?[{transform:'scale(3.2)',opacity:0,filter:'blur(6px)'},{transform:'scale(.92)',opacity:1,filter:'blur(0)',offset:.6},{transform:'none',opacity:1,filter:'blur(0)'}]:[{transform:'none',opacity:1},{transform:'scale(.2)',opacity:0}],{duration:dir?460:260,delay:i*22,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})),
+ scramble:(L,dir)=>{if(!dir)return L.map(l=>l.animate([{opacity:1},{opacity:0}],{duration:240,fill:'both'}));
+   L.forEach(l=>{l.getAnimations().forEach(a=>a.cancel());l.style.opacity=1});
+   const orig=L.map(l=>l.textContent);let t=0;const id=setInterval(()=>{t++;L.forEach((l,i)=>{l.textContent=t>i*.7+6?orig[i]:(orig[i].trim()?G[Math.random()*G.length|0]:orig[i])});if(t>L.length*.7+7){clearInterval(id);L.forEach((l,i)=>l.textContent=orig[i])}},38);
+   return [{finished:new Promise(r=>setTimeout(r,(L.length*.7+8)*38))}]}
+};
+const PLAN={rise:[['rise'],2400],signal:[['scramble','collide','impact'],1500],silk:[['calm'],3200],mark:[['rise'],2600]};
+grid.querySelectorAll('.txt.big').forEach((note,n)=>{const L=[...note.querySelectorAll('.w>i')];let k=0;const [ORDER,HOLD]=PLAN[note.dataset.plan||note.closest('.band').id]||[['rise'],2000];
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  (async function loop(){for(;;){const fx=FX[ORDER[k++%ORDER.length]];L.forEach(l=>l.getAnimations().forEach(a=>a.cancel()));
+    await Promise.all(fx(L,1).map(a=>a.finished));await wait(HOLD);
+    await Promise.all(FX[ORDER[(k-1)%ORDER.length]](L,0).map(a=>a.finished));await wait(120)}})();});
+})();
+
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target.closest('.card'))));
+grid.querySelectorAll('.vp').forEach(v=>ro.observe(v));
+
+
+// deck controller
+{const slides=[...track.children],n=slides.length,ch=new BroadcastChannel('deck');let cur=0;
+ const notes=document.getElementById('notes'),ct=document.getElementById('ct');
+ const show=(i,from)=>{cur=Math.max(0,Math.min(n-1,i));track.style.transform=`translateX(${-cur*100}vw)`;ct.textContent=(cur+1)+' / '+n;
+   notes.innerHTML='<ul>'+SL[cur].notes.map(x=>'<li>'+x+'</li>').join('')+'</ul>';history.replaceState(null,'','#'+(cur+1));if(from!=='pv')ch.postMessage({i:cur});setTimeout(fitTxt,750)};
+ window.__go=d=>{show(cur+d);document.activeElement&&document.activeElement.blur&&document.activeElement.blur()};
+ ch.onmessage=e=>{if(typeof e.data.go==='number')show(e.data.go,'pv');if(e.data.hello)ch.postMessage({i:cur})};
+ addEventListener('keydown',e=>{const k=e.key;
+   if(['ArrowRight','PageDown','ArrowDown',' '].includes(k)){e.preventDefault();__go(1)}
+   else if(['ArrowLeft','PageUp','ArrowUp'].includes(k)){e.preventDefault();__go(-1)}
+   else if(k==='n'||k==='N')notes.classList.toggle('on');
+   else if(k==='p'||k==='P')open(location.pathname+'#presenter','deckpv','width=980,height=700');
+   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+   else if(k==='Home')show(0);else if(k==='End')show(n-1)});
+ pb.onclick=()=>__go(-1);nb.onclick=()=>__go(1);nt.onclick=()=>notes.classList.toggle('on');
+ pr.onclick=()=>open(location.pathname+'#presenter','deckpv','width=980,height=700');fs.onclick=()=>document.documentElement.requestFullscreen();
+ addEventListener('resize',()=>{track.style.transition='none';show(cur,'pv');requestAnimationFrame(()=>track.style.transition='')});
+ show((parseInt(location.hash.slice(1))||1)-1);}
+}
+</script>
+</body>
+</html>
