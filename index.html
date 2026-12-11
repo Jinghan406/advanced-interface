@@ -24,11 +24,14 @@ h1{margin:0;font:600 clamp(44px,6vw,76px)/.95 'Inter Tight',Inter,sans-serif;let
 .tab span{opacity:.55;margin-left:6px}
 .tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:96px;grid-auto-flow:row dense;gap:12px;padding-bottom:60px}
-.card{position:relative;border-radius:20px;overflow:hidden;background:var(--card);isolation:isolate;grid-column:span 2;grid-row:span 2}
-.card.l{grid-column:1/-1;grid-row:span 7;border-radius:24px}
-.card.p,.card.t{grid-column:span 3;grid-row:span 3}
-.card.w{grid-column:span 4;grid-row:span 2}
+.grp{margin:0 0 34px}.grp[hidden]{display:none}
+.grp h2{margin:0 0 12px;font:500 13px Inter,sans-serif;color:var(--dim);letter-spacing:.01em}
+.grid{display:grid;gap:12px}
+.card{position:relative;border-radius:18px;overflow:hidden;background:var(--card);isolation:isolate}
+.g-l{grid-template-columns:repeat(2,minmax(0,1fr))}.g-l .card{aspect-ratio:16/10.6;border-radius:22px}
+.g-s{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.g-s .card{aspect-ratio:1}
+.g-p,.g-t{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.g-p .card,.g-t .card{aspect-ratio:1}
+.g-w{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}.g-w .card{aspect-ratio:2/1}
 .card[hidden]{display:none}
 .vp{position:absolute;inset:0;overflow:hidden}
 .vp iframe{position:absolute;left:0;top:0;border:0;width:1280px;height:900px;background:transparent;color-scheme:normal;transform-origin:0 0;opacity:0;transition:opacity .35s}
@@ -42,8 +45,7 @@ h1{margin:0;font:600 clamp(44px,6vw,76px)/.95 'Inter Tight',Inter,sans-serif;let
 .card:hover .open,.open:focus-visible{opacity:1}
 .card:not(.l) .cap{opacity:0;font-size:12px}.card:not(.l):hover .cap{opacity:.9}
 .card:not(.l) .open{width:30px;height:30px;right:8px;top:8px;font-size:13px}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.card.l{grid-row:span 6}.card.p,.card.t{grid-column:span 3}.card.w{grid-column:span 4}}
-@media(max-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:84px}.card.l{grid-row:span 3}.card.p,.card.t,.card.w{grid-column:span 4}.side{align-items:flex-start}}
+@media(max-width:760px){.g-l{grid-template-columns:minmax(0,1fr)}.g-s{grid-template-columns:repeat(2,minmax(0,1fr))}.side{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -58,7 +60,7 @@ h1{margin:0;font:600 clamp(44px,6vw,76px)/.95 'Inter Tight',Inter,sans-serif;let
     <div class="tabs" id="tabs" role="group" aria-label="Material"></div>
   </div>
 </header>
-<main class="grid" id="grid"></main>
+<main id="grid" style="padding-bottom:60px"></main>
 </div>
 <script>
 {
@@ -132,7 +134,16 @@ const IT=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
-grid.innerHTML=IT.map(([id,n,c,w,m,sz],k)=>`<article class="card ${sz}" data-k="${k}" data-id="${id}" data-m="${m}"><div class="vp">${sz==='l'?`<img class="ph" src="covers/${id}.jpg" alt="" loading="lazy">`:''}</div><div class="cap"><b>${esc(n)}</b><i>${esc(c)} · W${w}</i></div><a class="open" href="p/${id}.html" target="_blank" rel="noopener" aria-label="Open ${esc(n)} full page">↗</a></article>`).join('');
+const GR=[['l','Interfaces'],['Progress'],['Switch'],['Checkbox'],['Radio'],['Slider'],['Badge'],['Tooltip']];
+const MO=MAT.map(m=>m[0]);
+const cardH=([id,n,c,w,m,sz],k)=>`<article class="card ${sz}" data-k="${k}" data-id="${id}" data-m="${m}"><div class="vp">${sz==='l'?`<img class="ph" src="covers/${id}.jpg" alt="" loading="lazy">`:''}</div><div class="cap"><b>${esc(n)}</b><i>${esc(c)} · W${w}</i></div><a class="open" href="p/${id}.html" target="_blank" rel="noopener" aria-label="Open ${esc(n)} full page">↗</a></article>`;
+grid.innerHTML=GR.map(g=>{
+  const its=IT.map((x,k)=>[x,k]).filter(([x])=>g[0]==='l'?x[5]==='l':(x[5]!=='l'&&x[2]===g[0]));
+  if(g[0]==='l')its.sort((a,b)=>b[0][3]-a[0][3]||MO.indexOf(a[0][4])-MO.indexOf(b[0][4]));
+  else its.sort((a,b)=>MO.indexOf(a[0][4])-MO.indexOf(b[0][4])||a[1]-b[1]);
+  const sz=g[0]==='l'?'l':its[0][0][5];
+  return `<section class="grp"><h2>${g[1]||g[0]}</h2><div class="grid g-${sz}">${its.map(([x,k])=>cardH(x,k)).join('')}</div></section>`;
+}).join('');
 tabs.innerHTML=MAT.map(([k,l])=>`<button class="tab" type="button" id="t-${k}" data-t="${k}" aria-pressed="${k==='all'}">${l}<span>${k==='all'?IT.length:IT.filter(x=>x[4]===k).length}</span></button>`).join('');
 
 const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 0;return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
@@ -151,8 +162,7 @@ function prep(card,d,o,big){
   if(!bg)bg=getComputedStyle(d.body).backgroundColor;
   if(clear(bg))bg=getComputedStyle(d.documentElement).backgroundColor;
   if(clear(bg))bg='#141414';
-  card.style.background=bg;
-  const light=lum(bg)>.6;card.style.setProperty('--capc',light?'#151515':'#f2f2f2');card.style.setProperty('--capb',light?'#ffffff':'#000000');
+  const light=lum(bg)>.5;card.style.background=light?'#ecebe8':'#161616';card.style.setProperty('--capc',light?'#151515':'#f2f2f2');card.style.setProperty('--capb',light?'#ffffff':'#000000');
   // hide everything that is not the component or on its path
   el.classList.add('mx-t');if(o.bare)el.classList.add('mx-a');
   let c=el;
@@ -210,6 +220,7 @@ grid.querySelectorAll('.vp').forEach(v=>ro.observe(v));
 function show(k){
   tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===k)));
   grid.querySelectorAll('.card').forEach(c=>{c.hidden=!(k==='all'||c.dataset.m===k)});
+  grid.querySelectorAll('.grp').forEach(g=>{g.hidden=!g.querySelector('.card:not([hidden])')});
   if(location.hash.slice(1)!==k){try{history.replaceState(null,'','#'+k)}catch(e){}}
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.t)});
