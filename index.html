@@ -229,10 +229,10 @@ function mount(card){
   if(card.querySelector('iframe'))return;
   const fr=document.createElement('iframe');fr.loading='eager';fr.title=card.querySelector('b').textContent;fr.setAttribute('scrolling','no');
   {const o=IT[card.dataset.k][6];fr.src='p/'+card.dataset.id+'.html'+(o.hi?'#hi='+o.hi:'');}
-  fr.addEventListener('load',()=>{fit(card);setTimeout(()=>fit(card),400);setTimeout(()=>fit(card),1500)});
+  fr.addEventListener('load',()=>{fit(card);setTimeout(()=>DEMO.start(card),1600);setTimeout(()=>fit(card),400);setTimeout(()=>fit(card),1500)});
   card.querySelector('.vp').appendChild(fr);
 }
-function unmount(card){const fr=card.querySelector('iframe');if(fr){fr.remove();card._el=null;card.classList.remove('live')}}
+function unmount(card){const fr=card.querySelector('iframe');if(fr){DEMO.stop(card);fr.remove();card._el=null;card.classList.remove('live')}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mount(e.target);else unmount(e.target)}),{rootMargin:'250px 0px'});
 grid.querySelectorAll('.card').forEach(c=>io.observe(c));
 grid.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&!c._hov&&IT[c.dataset.k][6].tip){c._hov=1;fit(c)}});
@@ -240,6 +240,70 @@ grid.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closes
 document.querySelectorAll('.board').forEach(b=>{const sm=[...b.querySelectorAll('.card.sm')],md=[...b.querySelectorAll('.card.md')];
   if(sm.length%3===1)sm[sm.length-1].classList.add('r1');if(sm.length%3===2)sm.slice(-2).forEach(c=>c.classList.add('r2'));
   if(md.length%2)md[md.length-1].classList.add('r1')});
+// ---- auto demo: components play by themselves; the visitor's pointer takes over ----
+const DEMO=(()=>{
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const BAD=/delete|remove|cancel|export|download|share|sign ?out|log ?out|reset|clear|discard|dismiss|close/i;
+ function ev(w,el,type,x,y,extra){
+   const P=/^pointer/.test(type)?w.PointerEvent:/^(mouse|click|contextmenu|dblclick)/.test(type)?w.MouseEvent:w.Event;
+   const down=type==='pointerdown'||type==='mousedown'||(extra&&extra.held);
+   const e=new P(type,Object.assign({bubbles:!/enter|leave/.test(type),cancelable:true,composed:true,view:w,clientX:x,clientY:y,screenX:x,screenY:y,
+     pointerId:1,pointerType:'mouse',isPrimary:true,button:type==='contextmenu'?2:0,buttons:down?1:0},extra||{}));
+   el.dispatchEvent(e);
+ }
+ const ctr=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+ const vis=el=>{if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();if(r.width<6||r.height<6)return false;
+   const cs=el.ownerDocument.defaultView.getComputedStyle(el);return cs.visibility==='visible'&&cs.display!=='none'&&+cs.opacity>0.05};
+ function hover(w,el,x,y){if(x===undefined)[x,y]=ctr(el);
+   for(const t of['pointerover','pointerenter','mouseover','mouseenter','pointermove','mousemove'])ev(w,el,t,x,y);ev(w,w.document.documentElement,'pointermove',x,y)}
+ function leave(w,el){const[x,y]=ctr(el);for(const t of['pointerout','pointerleave','mouseout','mouseleave'])ev(w,el,t,x,y);ev(w,w.document.documentElement,'pointermove',-200,-200)}
+ async function press(w,el,hold){const[x,y]=ctr(el);hover(w,el,x,y);ev(w,el,'pointerdown',x,y);ev(w,el,'mousedown',x,y);await sleep(hold||110);
+   ev(w,el,'pointerup',x,y);ev(w,el,'mouseup',x,y);ev(w,el,'click',x,y)}
+ async function drag(w,el,x0,x1,y,ms){ev(w,el,'pointerenter',x0,y);ev(w,el,'pointerdown',x0,y);const n=Math.max(8,ms/30|0);
+   for(let i=1;i<=n;i++){const x=x0+(x1-x0)*(i/n)*(i/n)*(3-2*i/n);ev(w,el,'pointermove',x,y,{held:1});ev(w,w.document.documentElement,'pointermove',x,y,{held:1});await sleep(ms/n)}
+   ev(w,el,'pointerup',x1,y);ev(w,w.document.documentElement,'pointerup',x1,y)}
+ function shut(w){const d=w.document;d.documentElement.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+   d.querySelectorAll('.mx-t [role=dialog],.mx-t .modal,.mx-t .alert').forEach(m=>{if(!vis(m))return;const b=[...m.querySelectorAll('button')].find(b=>/cancel|not now|back|close|keep/i.test(b.textContent));b&&b.click()})}
+ const live=(card,tok)=>card._demo===tok&&!card._user&&card.querySelector('iframe');
+ async function run(card,tok){
+   const k=+card.dataset.k,[id,n,c,wk,m,sz,o]=IT[k];await sleep(900+Math.random()*900);
+   const fr=card.querySelector('iframe');let w;try{w=fr.contentWindow}catch(_){return}
+   const T=()=>card._el;let i=0;
+   while(card._demo===tok){
+     if(card._user||!T()){await sleep(400);continue}
+     const t=T();
+     try{
+     if(/Switch|Checkbox/.test(n+c)&&t.querySelector('input')){const inp=t.querySelector('input');const ctl=inp.closest('.ctl')||inp.parentElement;
+       hover(w,ctl);ev(w,ctl,'pointerdown',...ctr(ctl));await sleep(120);ev(w,ctl,'pointerup',...ctr(ctl));inp.click();await sleep(1250)}
+     else if(/Radio/.test(n+c)&&t.querySelectorAll('input').length){const ins=[...t.querySelectorAll('input')];const inp=ins[(++i)%ins.length];
+       const ctl=inp.closest('.ctl')||inp.parentElement;hover(w,ctl);ev(w,ctl,'pointerdown',...ctr(ctl));await sleep(110);ev(w,ctl,'pointerup',...ctr(ctl));inp.click();await sleep(1100)}
+     else if(sz==='w'){const cv=t.querySelector('canvas')||t;const r=cv.getBoundingClientRect();const fy={'w4-lava':.6,'w4-elastic':.419,'w4-aurora':.737}[id]||.5;
+       const y=r.top+r.height*fy,a=r.left+r.width*(.12+Math.random()*.76),b=r.left+r.width*(.12+Math.random()*.76);
+       await drag(w,cv,a,b,y,700);await sleep(1300)}
+     else if(c.includes('Tooltip')||n==='Tooltip'){const h=t.querySelector('.hit')||t.querySelector('button')||t.querySelector('.body')||t;card._hov=1;fit(card);await sleep(300);if(!live(card,tok))continue;
+       if(h!==t)hover(w,t);hover(w,h);await sleep(2600);leave(w,h);if(h!==t)leave(w,t);card._hov=0;fit(card);await sleep(1400)}
+     else if(c.includes('Badge')||n==='Badge'){const h=t.querySelector('.hit')||t.querySelector('button')||t.querySelector('.body')||t;if(h!==t)hover(w,t);hover(w,h);await sleep(900);await press(w,h);await sleep(1300);leave(w,h);if(h!==t)leave(w,t);await sleep(900)}
+     else if(sz==='l'||sz==='z'){
+       if(/Menu/.test(n+c)&&!(sz==='z')){const pts=[...t.querySelectorAll('figure,.fr,img,[data-src],.photo,.thumb')].filter(vis);
+         const tg=pts.length?pts[(++i)%pts.length]:t;const[x,y]=ctr(tg);const el=w.document.elementFromPoint(x,y)||tg;
+         hover(w,el,x,y);ev(w,el,'pointerdown',x,y,{button:2,buttons:2});ev(w,el,'contextmenu',x,y);await sleep(700);
+         const items=[...w.document.querySelectorAll('[role=menuitem],[role=menu] li,.menu li,.ctx li,.mi')].filter(vis).filter(e=>!BAD.test(e.textContent)).slice(0,6);
+         for(const it of items){if(!live(card,tok))break;hover(w,it);await sleep(380)}await sleep(500);shut(w);ev(w,w.document.documentElement,'pointerdown',5,5);await sleep(1200)}
+       else{let cs=[...t.querySelectorAll('button,[role=tab],[role=button],[role=menuitem],[role=option],[role=row],a,li,.row,.item,.tool')].filter(vis)
+           .filter(e=>!BAD.test(e.textContent||e.getAttribute('aria-label')||'')&&!(e.tagName==='A'&&(e.getAttribute('href')||'#')[0]!=='#'));
+         cs=cs.filter(e=>!cs.some(p=>p!==e&&p.contains(e)&&p.tagName!=='LI'&&e.tagName!=='LI'));
+         const pri=cs.find(e=>/confirm|primary|b-pri/i.test(e.className+' '+e.textContent));
+         if(pri&&i%3===0){hover(w,pri);await sleep(700);await press(w,pri,900);await sleep(1400);shut(w);await sleep(600)}
+         else if(cs.length){const e=cs[i%cs.length];hover(w,e);await sleep(450);if(e.tagName!=='LI'&&e.getAttribute('role')!=='row'||i%2)await press(w,e);await sleep(700);leave(w,e)}
+         i++;await sleep(500)}
+     } else await sleep(2000);
+     }catch(err){await sleep(1500)}
+   }
+ }
+ return {start(card){card._demo=(card._demo||0)+1;run(card,card._demo)},stop(card){card._demo=(card._demo||0)+1}};
+})();
+grid.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){c._user=1;clearTimeout(c._ut)}});
+grid.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){clearTimeout(c._ut);c._ut=setTimeout(()=>{c._user=0},2500)}});
 window.__mx={cardH,io};
 // looping type motion: each note cycles through rise / collide / scatter / scramble / impact
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
