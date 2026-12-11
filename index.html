@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gaby · Matter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#0b0b0b;--card:#141414;--ink:#f2f2f2;--dim:#8a8a8a;--line:#222}
 *{box-sizing:border-box;min-width:0}
@@ -13,55 +13,52 @@ html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1480px;margin:0 auto;padding:0 max(2.4vw,16px)}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;padding:44px 0 26px}
-h1{margin:0;font:600 clamp(44px,6vw,76px)/.95 'Inter Tight',Inter,sans-serif;letter-spacing:-.04em}
-.lede{margin:12px 0 0;color:var(--dim);max-width:52ch;font-size:16px}
+header.top{padding:48px max(2.4vw,16px) 40px}.who{font:500 13px 'Inter Tight',Inter,sans-serif;letter-spacing:.1em;color:var(--dim);margin-bottom:18px}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+h1{margin:0 0 18px -.05em;font:800 clamp(90px,17vw,280px)/.78 'Inter Tight',Inter,sans-serif;letter-spacing:-.06em}
+.lede{margin:0;color:var(--dim);max-width:52ch;font-size:16px}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .weeks{font-size:14px;color:var(--dim);text-decoration:none}
 .weeks:hover{color:var(--ink)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tab{font:500 14px Inter,sans-serif;color:var(--dim);background:var(--card);border:0;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
-.tab span{opacity:.55;margin-left:6px}
-.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.grp{margin:0 0 34px}.grp[hidden]{display:none}
-.grp h2{margin:0 0 12px;font:500 13px Inter,sans-serif;color:var(--dim);letter-spacing:.01em}
-.grid{display:grid;gap:12px}
-.card{position:relative;border-radius:18px;overflow:hidden;background:var(--card);isolation:isolate}
-.g-l{grid-template-columns:repeat(2,minmax(0,1fr))}.g-l .card{aspect-ratio:16/10.6;border-radius:22px}
-.g-s{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.g-s .card{aspect-ratio:1}
-.g-p,.g-t{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.g-p .card,.g-t .card{aspect-ratio:1}
-.g-w{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}.g-w .card{aspect-ratio:2/1}
-.card[hidden]{display:none}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--dim)}.nav a:hover{color:var(--ink)}
+.band{--bb:#080808;--bc:#f2f2f2;--bd:#7d7d7d;background:var(--bb);color:var(--bc);padding:70px 0 80px}
+.band.lt{--bb:#e7e5df;--bc:#111;--bd:#6d6a63}
+.bh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.bh h2{margin:0;font:800 clamp(72px,13vw,210px)/.8 'Inter Tight',Inter,sans-serif;letter-spacing:-.055em;margin-left:-.04em}
+.bh .meta{font:400 12px/1.7 'IBM Plex Mono',monospace;color:var(--bd);text-align:right;letter-spacing:.04em;text-transform:uppercase}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:56px;gap:10px}
+.card{position:relative;border-radius:14px;overflow:hidden;background:var(--card);isolation:isolate;grid-column:var(--c);grid-row:var(--r);border:1px solid rgba(128,128,128,.14);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card.tilt{transform:perspective(1800px) rotateX(16deg) rotateZ(-3deg) scale(.94);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.card.tilt.tr{transform:perspective(1800px) rotateX(14deg) rotateZ(3deg) scale(.94)}
+.card.tilt:hover,.card.tilt:focus-within{transform:none}
+.txt{grid-column:var(--c);grid-row:var(--r);font:400 11px/1.75 'IBM Plex Mono',monospace;color:var(--bd);letter-spacing:.03em;text-transform:uppercase;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 2px}
+.txt b{font-weight:500;color:var(--bc)}
+.txt.big{font:700 clamp(28px,3.4vw,54px)/.95 'Inter Tight',Inter,sans-serif;text-transform:none;letter-spacing:-.035em;color:var(--bc);justify-content:center}
 .vp{position:absolute;inset:0;overflow:hidden}
 .vp iframe{position:absolute;left:0;top:0;border:0;width:1280px;height:900px;background:transparent;color-scheme:normal;transform-origin:0 0;opacity:0;transition:opacity .35s}
 .vp iframe.on{opacity:1}
-.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:grayscale(.2);transition:opacity .35s}
+.card.inv .vp iframe{filter:invert(1)}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;filter:grayscale(.2);transition:opacity .35s}
 .card.live .ph{opacity:0}
-.cap{position:absolute;left:16px;bottom:12px;transition:opacity .2s;z-index:2;display:flex;gap:8px;align-items:baseline;font-size:13px;pointer-events:none;color:var(--capc,#f2f2f2)}
-.cap b{font:600 14px 'Inter Tight',Inter,sans-serif}
-.cap i{font-style:normal;opacity:.55}
-.open{position:absolute;right:12px;top:12px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:15px;color:var(--capc,#f2f2f2);background:color-mix(in srgb,var(--capb,#000) 55%,transparent);opacity:0;transition:opacity .2s}
+.cap{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;gap:8px;align-items:baseline;pointer-events:none;color:var(--capc,#f2f2f2);font:400 10px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;opacity:0;transition:opacity .2s}
+.cap b{font-weight:500}.cap i{font-style:normal;opacity:.6}
+.card:hover .cap{opacity:.85}
+.open{position:absolute;right:8px;top:8px;z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:12px;color:var(--capc,#f2f2f2);background:color-mix(in srgb,var(--capb,#000) 55%,transparent);opacity:0;transition:opacity .2s}
 .card:hover .open,.open:focus-visible{opacity:1}
-.card:not(.l) .cap{opacity:0;font-size:12px}.card:not(.l):hover .cap{opacity:.9}
-.card:not(.l) .open{width:30px;height:30px;right:8px;top:8px;font-size:13px}
-@media(max-width:760px){.g-l{grid-template-columns:minmax(0,1fr)}.g-s{grid-template-columns:repeat(2,minmax(0,1fr))}.side{align-items:flex-start}}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+ .card{grid-column:span 1;grid-row:auto;aspect-ratio:1}.card.l{grid-column:1/-1;aspect-ratio:16/11}.card.w,.card.t{grid-column:1/-1;aspect-ratio:2/1}
+ .card.tilt,.card.tilt.tr{transform:none}.txt{grid-column:1/-1;grid-row:auto}.txt.big{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div>
-    <h1>Matter</h1>
-    <p class="lede">Nine weeks of UI components, sorted by what they are made of. Everything below is live: hover it, press it, drag it.</p>
-  </div>
-  <div class="side">
-    <a class="weeks" href="weeks.html">Week by week ↗</a>
-    <div class="tabs" id="tabs" role="group" aria-label="Material"></div>
-  </div>
+<header class="wrap top">
+  <div class="who">J I N G H A N &nbsp; F E N G</div>
+  <h1>MATTER</h1>
+  <div class="sub"><p class="lede">Component System Exploration. Nine weeks of UI, grouped by look. Everything is live: hover it, press it, drag it.</p>
+  <div class="side"><nav class="nav" id="nav"></nav><a class="weeks" href="weeks.html">Week by week ↗</a></div></div>
 </header>
-<main id="grid" style="padding-bottom:60px"></main>
-</div>
+<main id="grid"></main>
 <script>
 {
 const MAT=[['all','All'],['liquid','Liquid'],['solid','Solid'],['light','Light'],['energy','Energy'],['mark','Mark']];
@@ -133,19 +130,31 @@ const IT=[
 ['w2-emote-chat','Chat','Tooltip',2,'mark','t',{t:'#note-stage .inst',i:1,bgsel:'.inner',hide:'.lbl',pad:[170,150,16,150]}]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
-const GR=[['l','Interfaces'],['Progress'],['Switch'],['Checkbox'],['Radio'],['Slider'],['Badge'],['Tooltip']];
-const MO=MAT.map(m=>m[0]);
-const cardH=([id,n,c,w,m,sz],k)=>`<article class="card ${sz}" data-k="${k}" data-id="${id}" data-m="${m}"><div class="vp">${sz==='l'?`<img class="ph" src="covers/${id}.jpg" alt="" loading="lazy">`:''}</div><div class="cap"><b>${esc(n)}</b><i>${esc(c)} · W${w}</i></div><a class="open" href="p/${id}.html" target="_blank" rel="noopener" aria-label="Open ${esc(n)} full page">↗</a></article>`;
-grid.innerHTML=GR.map(g=>{
-  const its=IT.map((x,k)=>[x,k]).filter(([x])=>g[0]==='l'?x[5]==='l':(x[5]!=='l'&&x[2]===g[0]));
-  if(g[0]==='l')its.sort((a,b)=>b[0][3]-a[0][3]||MO.indexOf(a[0][4])-MO.indexOf(b[0][4]));
-  else its.sort((a,b)=>MO.indexOf(a[0][4])-MO.indexOf(b[0][4])||a[1]-b[1]);
-  const sz=g[0]==='l'?'l':its[0][0][5];
-  return `<section class="grp"><h2>${g[1]||g[0]}</h2><div class="grid g-${sz}">${its.map(([x,k])=>cardH(x,k)).join('')}</div></section>`;
-}).join('');
-tabs.innerHTML=MAT.map(([k,l])=>`<button class="tab" type="button" id="t-${k}" data-t="${k}" aria-pressed="${k==='all'}">${l}<span>${k==='all'?IT.length:IT.filter(x=>x[4]===k).length}</span></button>`).join('');
-
+const grid=document.getElementById('grid');
+// bands: grouped by look. each cell: [item index, 'col', 'row', extra class] or ['txt', 'col','row', html, class]
+const BANDS=[
+ {id:'lava',name:'LAVA',meta:'Liquid · black & white<br>Mercury, Lava, Cluster, Bud',cells:[
+  [3,'1/9','1/10'],[6,'9/11','1/4','inv'],[7,'11/13','1/4','inv'],[8,'9/11','4/7','inv'],[11,'11/13','4/7'],[4,'9/11','7/10'],[5,'11/13','7/10'],
+  [9,'1/5','10/13'],[10,'5/9','10/13'],[12,'9/11','10/13'],[13,'11/13','10/13'],
+  [0,'1/7','13/22','tilt'],[1,'7/13','13/21'],
+  [14,'1/4','22/26'],['txt','1/4','26/30','<span>01 Mercury — Button</span><span>02 Lava lamp — Toolbar</span><span>03 Lava — Menu</span><span>04 Lava — List</span><span>05 Lava — Switch · Check · Radio</span><span>06 Lava — Slider</span><span>07 Cluster — Progress</span><span>08 Bud / Drip — Badge · Tooltip</span>'],[2,'4/13','21/30']]},
+ {id:'signal',name:'SIGNAL',meta:'Energy · glow & telemetry<br>Thermal, Hologram, Telemetry, Precision, Aurora, Elastic',cells:[
+  [34,'1/5','1/4'],[35,'1/3','4/7'],[36,'3/5','4/7'],[37,'1/3','7/10'],[38,'3/5','7/10'],[31,'5/13','1/10'],
+  [32,'1/8','10/19','tilt'],[33,'8/13','10/18'],
+  [26,'1/3','19/22'],[27,'3/5','19/22'],[28,'5/7','19/22'],[39,'7/9','18/22'],[29,'9/13','18/21'],
+  [24,'1/3','22/25'],[25,'3/5','22/25'],[30,'5/9','22/25'],[17,'1/5','25/28'],[18,'5/9','25/28'],['txt','9/13','21/28','Glow, scan lines and readouts.','big']]},
+ {id:'silk',name:'SILK',lt:1,meta:'Soft · warm & quiet<br>Silk, Fluted, Seal',cells:[
+  [15,'1/9','1/10'],[19,'9/11','1/4'],[20,'11/13','1/4'],[21,'9/13','4/10'],
+  ['txt','1/5','10/14','Calm surfaces, slow motion, nothing loud.','big'],[22,'1/5','14/19'],[23,'5/13','10/19','tilt tr']]},
+ {id:'mark',name:'MARK',lt:1,meta:'Hand · ink, paper & pixels<br>Truchet, Rally, Ink, Circled, Emote',cells:[
+  [43,'1/3','1/4'],[44,'3/5','1/4'],[45,'1/3','4/7'],[40,'3/5','4/7'],[41,'1/3','7/10'],[42,'3/5','7/10'],[16,'5/13','1/10'],
+  [46,'1/3','10/13'],[47,'3/5','10/13'],[50,'5/7','10/13'],[51,'7/9','10/13'],[48,'9/11','10/14'],[49,'11/13','10/14'],
+  [52,'1/4','13/17'],[53,'4/7','13/17'],['txt','7/9','13/17','<span>Truchet — Button</span><span>Rally · Ink — Switch</span><span>Circled · Noted</span><span>Emote · Chat</span>'],['txt','9/13','14/17','Drawn, circled, noted.','big']]}
+];
+const cardH=(k,c,r,cls)=>{const [id,n,cp,w,m,sz]=IT[k];return `<article class="card ${sz} ${cls||''}" style="--c:${c};--r:${r}" data-k="${k}" data-id="${id}" data-m="${m}"><div class="vp">${sz==='l'?`<img class="ph" src="covers/${id}.jpg" alt="" loading="lazy">`:''}</div><div class="cap"><b>${esc(n)}</b><i>${esc(cp)} · W${w}</i></div><a class="open" href="p/${id}.html" target="_blank" rel="noopener" aria-label="Open ${esc(n)} full page">↗</a></article>`};
+grid.innerHTML=BANDS.map(b=>`<section class="band${b.lt?' lt':''}" id="${b.id}"><div class="wrap"><div class="bh"><h2>${b.name}</h2><div class="meta">${b.meta}</div></div><div class="bento">${
+  b.cells.map(x=>x[0]==='txt'?`<div class="txt ${x[4]||''}" style="--c:${x[1]};--r:${x[2]}">${x[3]}</div>`:cardH(...x)).join('')}</div></div></section>`).join('');
+document.getElementById('nav').innerHTML=BANDS.map(b=>`<a href="#${b.id}">${b.name}</a>`).join('');
 const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 0;return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
 const clear=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
 const CSS='html{overflow:hidden!important;scrollbar-width:none!important;background:transparent!important}::-webkit-scrollbar{display:none}'+
@@ -162,7 +171,7 @@ function prep(card,d,o,big){
   if(!bg)bg=getComputedStyle(d.body).backgroundColor;
   if(clear(bg))bg=getComputedStyle(d.documentElement).backgroundColor;
   if(clear(bg))bg='#141414';
-  const light=lum(bg)>.5;card.style.background=light?'#ecebe8':'#161616';card.style.setProperty('--capc',light?'#151515':'#f2f2f2');card.style.setProperty('--capb',light?'#ffffff':'#000000');
+  let light=lum(bg)>.5;if(card.classList.contains('inv'))light=!light;const lt=!!card.closest('.band.lt');card.style.background=light?(lt?'#f6f5f1':'#ecebe8'):(lt?'#121212':'#101010');card.style.setProperty('--capc',light?'#151515':'#f2f2f2');card.style.setProperty('--capb',light?'#ffffff':'#000000');
   // hide everything that is not the component or on its path
   el.classList.add('mx-t');if(o.bare)el.classList.add('mx-a');
   let c=el;
@@ -194,7 +203,7 @@ function fit(card){
   if(!card._el||!card._el.isConnected||card._el.ownerDocument!==d){card._el=prep(card,d,o,big);if(!card._el)return}
   const el=card._el,win=fr.contentWindow;
   const P=o.pad===undefined?(big?18:28):o.pad,[pt,pr,pb,pl]=Array.isArray(P)?P:[P,P,P,P];
-  const vp=card.querySelector('.vp'),W=vp.clientWidth,H=vp.clientHeight-(big?34:0);
+  const vp=card.querySelector('.vp'),W=vp.clientWidth,H=vp.clientHeight;
   let r=box(el,o);
   win.scrollTo(0,Math.max(0,r.top+win.scrollY-pt-40));
   r=box(el,o);
@@ -217,14 +226,6 @@ grid.querySelectorAll('.card').forEach(c=>io.observe(c));
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target.closest('.card'))));
 grid.querySelectorAll('.vp').forEach(v=>ro.observe(v));
 
-function show(k){
-  tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===k)));
-  grid.querySelectorAll('.card').forEach(c=>{c.hidden=!(k==='all'||c.dataset.m===k)});
-  grid.querySelectorAll('.grp').forEach(g=>{g.hidden=!g.querySelector('.card:not([hidden])')});
-  if(location.hash.slice(1)!==k){try{history.replaceState(null,'','#'+k)}catch(e){}}
-}
-tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.t)});
-const h=location.hash.slice(1);show(MAT.some(m=>m[0]===h)?h:'all');
 }
 </script>
 </body>
