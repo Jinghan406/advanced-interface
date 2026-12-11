@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gaby · Matter</title>
+<title>Jinghan Feng · UI Component System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -15,7 +15,7 @@ a{color:inherit}
 .wrap{max-width:1480px;margin:0 auto;padding:0 max(2.4vw,16px)}
 header.top{padding:48px max(2.4vw,16px) 40px}.who{font:500 13px 'Inter Tight',Inter,sans-serif;letter-spacing:.1em;color:var(--dim);margin-bottom:18px}
 .sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px}
-h1{margin:0 0 18px -.05em;font:800 clamp(90px,17vw,280px)/.78 'Inter Tight',Inter,sans-serif;letter-spacing:-.06em}
+h1{margin:0 0 18px -.05em;font:800 clamp(56px,10.5vw,170px)/.86 'Inter Tight',Inter,sans-serif;letter-spacing:-.06em}
 .lede{margin:0;color:var(--dim);max-width:52ch;font-size:16px}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .weeks{font-size:14px;color:var(--dim);text-decoration:none}
@@ -29,12 +29,13 @@ h1{margin:0 0 18px -.05em;font:800 clamp(90px,17vw,280px)/.78 'Inter Tight',Inte
 .bh .meta{font:400 12px/1.7 'IBM Plex Mono',monospace;color:var(--bd);text-align:right;letter-spacing:.04em;text-transform:uppercase}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:56px;gap:10px}
 .card{position:relative;border-radius:14px;overflow:hidden;background:var(--card);isolation:isolate;grid-column:var(--c);grid-row:var(--r);border:1px solid rgba(128,128,128,.14);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.card.tilt{transform:perspective(1800px) rotateX(16deg) rotateZ(-3deg) scale(.94);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.card.tilt.tr{transform:perspective(1800px) rotateX(14deg) rotateZ(3deg) scale(.94)}
-.card.tilt:hover,.card.tilt:focus-within{transform:none}
-.txt{grid-column:var(--c);grid-row:var(--r);font:400 11px/1.75 'IBM Plex Mono',monospace;color:var(--bd);letter-spacing:.03em;text-transform:uppercase;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 2px}
-.txt b{font-weight:500;color:var(--bc)}
-.txt.big{font:700 clamp(28px,3.4vw,54px)/.95 'Inter Tight',Inter,sans-serif;text-transform:none;letter-spacing:-.035em;color:var(--bc);justify-content:center}
+.txt{grid-column:var(--c);grid-row:var(--r);border:1px solid rgba(128,128,128,.14);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;font:400 11px/1.2 'IBM Plex Mono',monospace;color:var(--bd);letter-spacing:.04em;text-transform:uppercase;overflow:hidden}
+.txt span{display:flex;align-items:center;flex:1;border-top:1px solid rgba(128,128,128,.18);color:var(--bc)}
+.txt span:first-child{border-top:0}
+.txt span::before{content:attr(data-n);color:var(--bd);width:3.2em;flex:none}
+.txt.big{justify-content:flex-end;font:700 40px/.92 'Inter Tight',Inter,sans-serif;text-transform:none;letter-spacing:-.04em;color:var(--bc);padding:18px 20px}
+.txt.big::before{content:attr(data-n);font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--bd);margin-bottom:auto}
+.txt.big .t{display:block;flex:none;border:0}
 .vp{position:absolute;inset:0;overflow:hidden}
 .vp iframe{position:absolute;left:0;top:0;border:0;width:1280px;height:900px;background:transparent;color-scheme:normal;transform-origin:0 0;opacity:0;transition:opacity .35s}
 .vp iframe.on{opacity:1}
@@ -48,14 +49,14 @@ h1{margin:0 0 18px -.05em;font:800 clamp(90px,17vw,280px)/.78 'Inter Tight',Inte
 .card:hover .open,.open:focus-visible{opacity:1}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
  .card{grid-column:span 1;grid-row:auto;aspect-ratio:1}.card.l{grid-column:1/-1;aspect-ratio:16/11}.card.w,.card.t{grid-column:1/-1;aspect-ratio:2/1}
- .card.tilt,.card.tilt.tr{transform:none}.txt{grid-column:1/-1;grid-row:auto}.txt.big{display:none}}
+.txt{grid-column:1/-1;grid-row:auto}.txt.big{display:none}.txt{min-height:220px}}
 </style>
 </head>
 <body>
 <header class="wrap top">
   <div class="who">J I N G H A N &nbsp; F E N G</div>
-  <h1>MATTER</h1>
-  <div class="sub"><p class="lede">Component System Exploration. Nine weeks of UI, grouped by look. Everything is live: hover it, press it, drag it.</p>
+  <h1>UI Component<br>System</h1>
+  <div class="sub"><p class="lede">Nine weeks of interactive components, grouped by look. Everything is live: hover it, press it, drag it.</p>
   <div class="side"><nav class="nav" id="nav"></nav><a class="weeks" href="weeks.html">Week by week ↗</a></div></div>
 </header>
 <main id="grid"></main>
@@ -67,7 +68,7 @@ const MAT=[['all','All'],['liquid','Liquid'],['solid','Solid'],['light','Light']
 // size: l = full interface (full width), p = progress, w = slider, t = tooltip, s = small piece
 // options: t = target selector, i = index of match, fit = what to frame, hide = labels to drop,
 //          bare = strip the target's own backdrop, pad = space around, crop = [x0,y0,x1,y1] of fit
-const W3={bare:1,fit:':scope > :not(.state):not(.tag):not(.ballayer):not(.vh)',hide:'.state,.tag,.cap,.n,.mx-t div>span>span:last-child:not(:first-child)'};
+const W3={bare:1,rect:1,fit:'.ctl,.ring',hide:'.state,.tag,.cap,.n,.mx-t div>span>span:last-child:not(:first-child)'};
 const sel3=(i)=>Object.assign({t:'.stage',i},W3);
 const IT=[
 ['w7-lava','Lava lamp','Toolbar',7,'liquid','l',{t:'.dstage .win, .dstage'}],
@@ -83,8 +84,8 @@ const IT=[
 ['w4-lava','Lava','Slider',4,'liquid','w',{t:'.stage',i:1,bare:1,hide:'.state',fit:'canvas',crop:[.04,.3,.96,.62]}],
 ['w2-bud-drip','Bud','Badge',2,'liquid','s',{t:'.inst',i:0,hide:'.cap',fit:'.body',pad:30}],
 ['w2-bud-drip','Bud','Badge',2,'liquid','s',{t:'.inst',i:1,hide:'.cap',fit:'.body',pad:30}],
-['w2-bud-drip','Drip','Tooltip',2,'liquid','t',{t:'.inst',i:4,hide:'.cap',fit:'.body',pad:[110,110,30,110]}],
-['w2-bud-drip','Drip','Tooltip',2,'liquid','t',{t:'.inst',i:5,hide:'.cap',fit:'.body',pad:[110,110,30,110]}],
+['w2-bud-drip','Drip','Tooltip',2,'liquid','t',{t:'.inst',i:4,hide:'.cap',fit:'.body',pad:110}],
+['w2-bud-drip','Drip','Tooltip',2,'liquid','t',{t:'.inst',i:5,hide:'.cap',fit:'.body',pad:110}],
 
 ['w9-silk','Silk','Navigation',9,'solid','l',{t:'.window'}],
 ['w8-truchet','Truchet','Button',8,'solid','l',{t:'.dstage .win, .dstage'}],
@@ -92,8 +93,8 @@ const IT=[
 ['w4-elastic','Elastic','Slider',4,'solid','w',{t:'.stage',i:1,bare:1,hide:'.state',fit:'canvas',crop:[.02,.3,.98,.68]}],
 ['w2-seal-card','Seal','Badge',2,'solid','s',{t:'.mw',i:0,pad:24}],
 ['w2-seal-card','Coin','Badge',2,'solid','s',{t:'.mw',i:3,pad:24}],
-['w2-seal-card','Inscription','Tooltip',2,'solid','t',{t:'.mw',i:6,pad:[110,110,40,110]}],
-['w2-seal-card','Invitation','Tooltip',2,'solid','t',{t:'.mw',i:9,pad:[110,110,40,110]}],
+['w2-seal-card','Inscription','Tooltip',2,'solid','t',{t:'.mw',i:6,pad:110}],
+['w2-seal-card','Invitation','Tooltip',2,'solid','t',{t:'.mw',i:9,pad:110}],
 
 ['w9-fluted','Fluted','Navigation',9,'light','l',{t:'.window'}],
 ['w1-lens','Lens','Progress',1,'light','p',{t:'.stage',i:0,bare:1,hide:'.caption'}],
@@ -111,8 +112,8 @@ const IT=[
 ['w1-uplink','Core','Progress',1,'energy','p',{t:'.stage',i:1,bare:1,fit:'.cy-core',pad:30,hide:'.cy-top,.cy-bot,.cy-word,.cy-label,.cy-read'}],
 ['w2-lock-on','Lock-on','Badge',2,'energy','s',{t:'.nw',i:0,pad:24}],
 ['w2-lock-on','Lock-on','Badge',2,'energy','s',{t:'.nw',i:3,pad:24}],
-['w2-lock-on','Callout','Tooltip',2,'energy','t',{t:'.nw',i:6,pad:[110,130,40,130]}],
-['w2-lock-on','Callout','Tooltip',2,'energy','t',{t:'.nw',i:9,pad:[110,130,40,130]}],
+['w2-lock-on','Callout','Tooltip',2,'energy','t',{t:'.nw',i:6,pad:120}],
+['w2-lock-on','Callout','Tooltip',2,'energy','t',{t:'.nw',i:9,pad:120}],
 
 ['w3-ink','Ink line','Switch',3,'mark','s',sel3(0)],
 ['w3-ink','Ink line','Checkbox',3,'mark','s',sel3(1)],
@@ -122,12 +123,12 @@ const IT=[
 ['w3-rally','Rally','Radio',3,'mark','s',sel3(2)],
 ['w2-circled-noted','Circled','Badge',2,'mark','s',{t:'.an',i:0,pad:24}],
 ['w2-circled-noted','Circled','Badge',2,'mark','s',{t:'.an',i:3,pad:24}],
-['w2-circled-noted','Noted','Tooltip',2,'mark','t',{t:'.an',i:6,pad:[110,130,40,130]}],
-['w2-circled-noted','Noted','Tooltip',2,'mark','t',{t:'.an',i:9,pad:[110,130,40,130]}],
+['w2-circled-noted','Noted','Tooltip',2,'mark','t',{t:'.an',i:6,pad:120}],
+['w2-circled-noted','Noted','Tooltip',2,'mark','t',{t:'.an',i:9,pad:120}],
 ['w2-emote-chat','Emote','Badge',2,'mark','s',{t:'#hop-stage .inst',i:0,hide:'.lbl',pad:16,bgsel:'.inner'}],
 ['w2-emote-chat','Emote','Badge',2,'mark','s',{t:'#hop-stage .inst',i:1,hide:'.lbl',pad:16,bgsel:'.inner'}],
-['w2-emote-chat','Chat','Tooltip',2,'mark','t',{t:'#note-stage .inst',i:0,bgsel:'.inner',hide:'.lbl',pad:[170,150,16,150]}],
-['w2-emote-chat','Chat','Tooltip',2,'mark','t',{t:'#note-stage .inst',i:1,bgsel:'.inner',hide:'.lbl',pad:[170,150,16,150]}]
+['w2-emote-chat','Chat','Tooltip',2,'mark','t',{t:'#note-stage .inst',i:0,bgsel:'.inner',hide:'.lbl',keep:'.hov',pad:120}],
+['w2-emote-chat','Chat','Tooltip',2,'mark','t',{t:'#note-stage .inst',i:1,bgsel:'.inner',hide:'.lbl',pad:120}]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
@@ -136,24 +137,29 @@ const BANDS=[
  {id:'lava',name:'LAVA',meta:'Liquid · black & white<br>Mercury, Lava, Cluster, Bud',cells:[
   [3,'1/9','1/10'],[6,'9/11','1/4','inv'],[7,'11/13','1/4','inv'],[8,'9/11','4/7','inv'],[11,'11/13','4/7'],[4,'9/11','7/10'],[5,'11/13','7/10'],
   [9,'1/5','10/13'],[10,'5/9','10/13'],[12,'9/11','10/13'],[13,'11/13','10/13'],
-  [0,'1/7','13/22','tilt'],[1,'7/13','13/21'],
-  [14,'1/4','22/26'],['txt','1/4','26/30','<span>01 Mercury — Button</span><span>02 Lava lamp — Toolbar</span><span>03 Lava — Menu</span><span>04 Lava — List</span><span>05 Lava — Switch · Check · Radio</span><span>06 Lava — Slider</span><span>07 Cluster — Progress</span><span>08 Bud / Drip — Badge · Tooltip</span>'],[2,'4/13','21/30']]},
+  [0,'1/7','13/21'],[1,'7/13','13/21'],
+  [14,'1/4','22/26'],['txt','1/4','26/30','<span>Mercury — Button</span><span>Lava lamp — Toolbar</span><span>Lava — Menu</span><span>Lava — List</span><span>Lava — Switch · Check · Radio</span><span>Lava — Slider</span><span>Cluster — Progress</span><span>Bud / Drip — Badge · Tooltip</span>'],[2,'4/13','21/30']]},
  {id:'signal',name:'SIGNAL',meta:'Energy · glow & telemetry<br>Thermal, Hologram, Telemetry, Precision, Aurora, Elastic',cells:[
   [34,'1/5','1/4'],[35,'1/3','4/7'],[36,'3/5','4/7'],[37,'1/3','7/10'],[38,'3/5','7/10'],[31,'5/13','1/10'],
-  [32,'1/8','10/19','tilt'],[33,'8/13','10/18'],
-  [26,'1/3','19/22'],[27,'3/5','19/22'],[28,'5/7','19/22'],[39,'7/9','18/22'],[29,'9/13','18/21'],
-  [24,'1/3','22/25'],[25,'3/5','22/25'],[30,'5/9','22/25'],[17,'1/5','25/28'],[18,'5/9','25/28'],['txt','9/13','21/28','Glow, scan lines and readouts.','big']]},
+  [32,'1/8','10/18'],[33,'8/13','10/18'],
+  [26,'1/3','18/21'],[27,'3/5','18/21'],[28,'5/7','18/21'],[39,'7/9','18/21'],[29,'9/13','18/21'],
+  [24,'1/3','21/24'],[25,'3/5','21/24'],[30,'5/9','21/24'],[17,'1/5','24/27'],[18,'5/9','24/27'],['txt','9/13','21/27','Glow, scan lines and readouts.','big']]},
  {id:'silk',name:'SILK',lt:1,meta:'Soft · warm & quiet<br>Silk, Fluted, Seal',cells:[
   [15,'1/9','1/10'],[19,'9/11','1/4'],[20,'11/13','1/4'],[21,'9/13','4/10'],
-  ['txt','1/5','10/14','Calm surfaces, slow motion, nothing loud.','big'],[22,'1/5','14/19'],[23,'5/13','10/19','tilt tr']]},
+  ['txt','1/5','10/14','Calm surfaces, slow motion, nothing loud.','big'],[22,'1/5','14/19'],[23,'5/13','10/19']]},
  {id:'mark',name:'MARK',lt:1,meta:'Hand · ink, paper & pixels<br>Truchet, Rally, Ink, Circled, Emote',cells:[
   [43,'1/3','1/4'],[44,'3/5','1/4'],[45,'1/3','4/7'],[40,'3/5','4/7'],[41,'1/3','7/10'],[42,'3/5','7/10'],[16,'5/13','1/10'],
   [46,'1/3','10/13'],[47,'3/5','10/13'],[50,'5/7','10/13'],[51,'7/9','10/13'],[48,'9/11','10/14'],[49,'11/13','10/14'],
-  [52,'1/4','13/17'],[53,'4/7','13/17'],['txt','7/9','13/17','<span>Truchet — Button</span><span>Rally · Ink — Switch</span><span>Circled · Noted</span><span>Emote · Chat</span>'],['txt','9/13','14/17','Drawn, circled, noted.','big']]}
+  [52,'1/4','13/17'],[53,'4/7','13/17'],['txt','7/9','13/17','<span>Truchet</span><span>Rally</span><span>Ink line</span><span>Circled</span><span>Emote</span>'],['txt','9/13','14/17','Drawn, circled, noted.','big']]}
 ];
 const cardH=(k,c,r,cls)=>{const [id,n,cp,w,m,sz]=IT[k];return `<article class="card ${sz} ${cls||''}" style="--c:${c};--r:${r}" data-k="${k}" data-id="${id}" data-m="${m}"><div class="vp">${sz==='l'?`<img class="ph" src="covers/${id}.jpg" alt="" loading="lazy">`:''}</div><div class="cap"><b>${esc(n)}</b><i>${esc(cp)} · W${w}</i></div><a class="open" href="p/${id}.html" target="_blank" rel="noopener" aria-label="Open ${esc(n)} full page">↗</a></article>`};
 grid.innerHTML=BANDS.map(b=>`<section class="band${b.lt?' lt':''}" id="${b.id}"><div class="wrap"><div class="bh"><h2>${b.name}</h2><div class="meta">${b.meta}</div></div><div class="bento">${
-  b.cells.map(x=>x[0]==='txt'?`<div class="txt ${x[4]||''}" style="--c:${x[1]};--r:${x[2]}">${x[3]}</div>`:cardH(...x)).join('')}</div></div></section>`).join('');
+  b.cells.map(x=>x[0]==='txt'?(x[4]==='big'?`<div class="txt big" data-n="${b.name} · Note" style="--c:${x[1]};--r:${x[2]}"><span class="t">${x[3]}</span></div>`:`<div class="txt" style="--c:${x[1]};--r:${x[2]}">${x[3].replace(/<span>/g,(m,i)=>'<span data-n>')}</div>`):cardH(...x)).join('')}</div></div></section>`).join('');
+grid.querySelectorAll('.txt:not(.big)').forEach(t=>t.querySelectorAll('span').forEach((e,i)=>e.dataset.n=String(i+1).padStart(2,'0')));
+function fitTxt(){grid.querySelectorAll('.txt.big').forEach(t=>{const x=t.querySelector('.t');if(!t.offsetWidth)return;
+  const cs=getComputedStyle(t),W=t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=t.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-24;
+  let lo=12,hi=160;while(hi-lo>1){const m=(lo+hi)>>1;t.style.fontSize=m+'px';(x.scrollWidth<=W+1&&x.offsetHeight<=H)?lo=m:hi=m}t.style.fontSize=lo+'px'})}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(fitTxt);addEventListener('resize',fitTxt);
 document.getElementById('nav').innerHTML=BANDS.map(b=>`<a href="#${b.id}">${b.name}</a>`).join('');
 const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return 0;return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255};
 const clear=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
@@ -179,6 +185,7 @@ function prep(card,d,o,big){
     const p=c.parentElement;if(!p)break;
     for(const k of p.children){if(k===c||k.tagName==='SCRIPT'||k.tagName==='STYLE')continue;
       if(big&&p===d.body){const ps=getComputedStyle(k).position;if(ps==='fixed'||ps==='absolute')continue}
+      if(p===d.body&&(k.getAttribute('role')==='tooltip'||(o.keep&&k.matches(o.keep))))continue;
       k.classList.add('mx-h')}
     p.classList.add('mx-a');c=p;
   }
@@ -187,11 +194,27 @@ function prep(card,d,o,big){
   d.head.appendChild(st);
   return el;
 }
-function box(el,o){
-  if(!o.fit)return el.getBoundingClientRect();
+function vis(root,big){
+  if(big)return root.getBoundingClientRect();
+  const v=root.ownerDocument.defaultView;let L=1e9,T=1e9,R=-1e9,B=-1e9;
+  const els=[root,...root.querySelectorAll('*')].slice(0,600);
+  for(const e of els){if(e.tagName==='STYLE'||e.tagName==='SCRIPT')continue;
+    const cs=v.getComputedStyle(e);if(cs.visibility!=='visible'||cs.display==='none'||+cs.opacity===0)continue;
+    if(e.children.length&&!(e.tagName==='svg'||e.tagName==='CANVAS'||e.tagName==='BUTTON'||e.tagName==='INPUT')){
+      // containers count only when they paint something themselves
+      const paint=(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&!e.classList.contains('mx-a'))||cs.backgroundImage!=='none'||parseFloat(cs.borderTopWidth)>0||cs.boxShadow!=='none';
+      if(!paint)continue}
+    if(e.closest&&e.closest('svg')&&e.tagName!=='svg')continue;
+    const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue;
+    L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)}
+  if(L>R)return root.getBoundingClientRect();
+  return {left:L,top:T,width:R-L,height:B-T};
+}
+function box(el,o,big){
+  if(!o.fit)return vis(el,big);
   let L=1e9,T=1e9,R=-1e9,B=-1e9;
-  for(const f of el.querySelectorAll(o.fit)){const r=f.getBoundingClientRect();if(r.width<4||r.height<4)continue;L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)}
-  if(L>R)return el.getBoundingClientRect();
+  for(const f of el.querySelectorAll(o.fit)){const r=(o.crop||o.rect)?f.getBoundingClientRect():vis(f,big);if(r.width<4||r.height<4)continue;L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.left+r.width);B=Math.max(B,r.top+r.height)}
+  if(L>R)return vis(el,big);
   if(o.crop){const w=R-L,h=B-T,[a,b,c2,e]=o.crop;return {left:L+w*a,top:T+h*b,width:w*(c2-a),height:h*(e-b)}}
   return {left:L,top:T,width:R-L,height:B-T};
 }
@@ -204,9 +227,9 @@ function fit(card){
   const el=card._el,win=fr.contentWindow;
   const P=o.pad===undefined?(big?18:28):o.pad,[pt,pr,pb,pl]=Array.isArray(P)?P:[P,P,P,P];
   const vp=card.querySelector('.vp'),W=vp.clientWidth,H=vp.clientHeight;
-  let r=box(el,o);
+  let r=box(el,o,big);
   win.scrollTo(0,Math.max(0,r.top+win.scrollY-pt-40));
-  r=box(el,o);
+  r=box(el,o,big);
   const tw=r.width+pl+pr,th=r.height+pt+pb;
   const s=Math.min(W/tw,H/th,big?1.25:1.4);
   const ox=(W-tw*s)/2-(r.left-pl)*s,oy=(H-th*s)/2-(r.top-pt)*s;
