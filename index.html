@@ -127,8 +127,8 @@ const IT=[
 ['w2-emote-chat','Emote','Badge · Count',2,'mark','s',{t:'#hop-stage .inst',i:1,hide:'.lbl',pad:16,bgsel:'.inner'}],
 ['w2-emote-chat','Chat','Tooltip · Plain',2,'mark','t',{t:'#note-stage .inst',i:0,bgsel:'.inner',hide:'.lbl',keep:'.hov',pad:30,tip:[0, 176, 77, 0]}],
 ['w2-emote-chat','Chat','Tooltip · Rich',2,'mark','t',{t:'#note-stage .inst',i:1,bgsel:'.inner',hide:'.lbl',pad:30,tip:[116, 136, 0, 136]}],
-['w9-silk','Silk','Navigation · Detail',9,'solid','z',{t:'.window > div:first-child',cover:1,top:1,hi:2.5}],
-['w9-fluted','Fluted','Navigation · Detail',9,'solid','z',{t:'.window > div:first-child',cover:1,top:1,hi:2.5}]
+['w9-silk','Silk','Navigation · Detail',9,'solid','z',{t:'.window > div:first-child',cover:2,top:1,hi:2.5}],
+['w9-fluted','Fluted','Navigation · Detail',9,'solid','z',{t:'.window > div:first-child',cover:2,top:1,hi:2.5}]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
@@ -220,7 +220,7 @@ function fit(card){
   r=box(el,o,big);
   if(o.cy!==undefined){const ly=r.top+r.height*o.cy,hh=Math.max(ly-r.top,r.top+r.height-ly);r={left:r.left,width:r.width,top:ly-hh,height:2*hh}}
   const tw=r.width+pl+pr,th=r.height+pt+pb;
-  const sC=Math.max(W/tw,H/th),sF=Math.min(W/tw,H/th);const s=cov?(sC/sF<1.015?sC*1.02:sF):Math.min(W/tw,H/th,1.4);
+  const sC=Math.max(W/tw,H/th),sF=Math.min(W/tw,H/th);const s=cov?(o.cover===2||sC/sF<1.015?sC*1.02:sF):Math.min(W/tw,H/th,1.4);
   const ox=(W-tw*s)/2-(r.left-pl)*s,oy=(o.top?0:(H-th*s)/2)-(r.top-pt)*s;
   fr.style.transform=`translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px) scale(${s.toFixed(4)})`;
   fr.classList.add('on');card.classList.add('live');
